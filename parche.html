@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="es" data-raiz="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Parche 0.66.0: 124 ajustes de equilibrio · Orden y Desorden</title>
+<meta name="description" content="Antes y ahora de cada carta ajustada en la V0.66 de Orden y Desorden: coste, ataque, vida y habilidad, con filtros por facción, tipo y forma.">
+<meta name="theme-color" content="#0b1022">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://hideroyale.github.io/parche.html">
+<meta property="og:url" content="https://hideroyale.github.io/parche.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orden y Desorden">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Parche 0.66.0: 124 ajustes de equilibrio · Orden y Desorden">
+<meta property="og:description" content="Antes y ahora de cada carta ajustada en la V0.66 de Orden y Desorden: coste, ataque, vida y habilidad, con filtros por facción, tipo y forma.">
+<meta property="og:image" content="https://hideroyale.github.io/recursos/og/principal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Parche 0.66.0: 124 ajustes de equilibrio · Orden y Desorden">
+<meta name="twitter:description" content="Antes y ahora de cada carta ajustada en la V0.66 de Orden y Desorden: coste, ataque, vida y habilidad, con filtros por facción, tipo y forma.">
+<meta name="twitter:image" content="https://hideroyale.github.io/recursos/og/principal.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="recursos/marca/icono-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="recursos/marca/icono-192.png">
+<link rel="apple-touch-icon" href="recursos/marca/icono-180.png">
+<link rel="preload" href="recursos/fuentes/titulo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/arranque.js"></script>
+</head>
+<body class="">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera" data-cabecera>
+  <a class="cabecera__marca" href="index.html"><img src="recursos/marca/logo-280.webp" alt="Orden y Desorden, inicio" width="280" height="103"></a>
+  <nav class="cabecera__nav" id="navegacion" aria-label="Principal">
+    <a href="index.html#divergencia">La Divergencia</a>
+    <a href="index.html#facciones">Facciones</a>
+    <a href="cartas.html">Cartas</a>
+    <a href="index.html#sobres">Sobres</a>
+    <a href="index.html#modos">Modos</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="index.html#comunidad">Comunidad</a>
+    <a href="test.html">Test</a>
+    <a class="cabecera__nav-descarga" href="descargar.html">Descargar la beta</a>
+  </nav>
+  <div class="cabecera__acciones">
+    <button type="button" class="icono" data-panel-sonido aria-expanded="false" aria-controls="panel-sonido" aria-label="Sonido"><span class="icono__sonido" aria-hidden="true"></span></button>
+    <a class="boton boton--oro boton--mini" href="descargar.html">Descargar</a>
+    <button type="button" class="icono cabecera__menu" data-menu aria-expanded="false" aria-controls="navegacion" aria-label="Menú"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="panel-sonido" id="panel-sonido" hidden>
+    <label class="interruptor-fila"><input type="checkbox" data-efectos> Efectos de sonido</label>
+    <label class="interruptor-fila"><input type="checkbox" data-musica> Música del juego</label>
+    <p>Desactivados de inicio.</p>
+  </div>
+</header>
+<main id="contenido">
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <p class="kicker">Parche 0.66.0</p>
+    <h1>124 ajustes de equilibrio</h1>
+    <p class="entradilla">Cada carta de las Sinergias tocada en la V0.66, forma a forma: cómo estaba en la 0.65 y cómo queda. Los datos salen del catálogo del juego.</p>
+    <p><a class="enlace" href="recursos/datos/parche-0.66.0.json" download>Descargar los cambios (JSON)</a> · <a class="enlace" href="recursos/datos/catalogo-0.66.0.json" download>Catálogo completo (JSON)</a></p>
+  </div>
+</section>
+
+<section class="seccion seccion--compacta" aria-label="Cambios de cartas">
+  <div class="contenedor">
+    <form class="filtros" data-filtros-parche>
+      <div class="filtros__fila">
+        <label class="campo"><span>Buscar</span><input type="search" data-p-texto placeholder="Carta o habilidad…" autocomplete="off"></label>
+        <label class="campo"><span>Facción</span><select data-p-faccion><option value="">Todas</option><option value="sky">Corsarios del Cielo</option><option value="time">Cronistas del Tiempo</option><option value="chance">Gremio del Azar</option><option value="hunger">Guardia del Hambre</option><option value="blue">Lago Azul</option><option value="shadow">Mando Sombra</option><option value="neutral">Neutral</option><option value="necro">Nigromantes</option><option value="gear">Orden del Engranaje</option></select></label>
+        <label class="campo"><span>Tipo</span><select data-p-tipo><option value="">Todos</option><option value="unit">Criaturas</option><option value="spell">Hechizos</option><option value="support">Apoyos</option><option value="equipment">Objetos</option></select></label>
+        <label class="campo"><span>Forma</span><select data-p-cara><option value="">Las dos</option><option value="primaria">Primaria</option><option value="divergente">Divergente</option></select></label>
+        <label class="campo"><span>Qué cambia</span><select data-p-cambio><option value="">Cualquier cosa</option><option value="coste">Coste</option><option value="atq/pv">Ataque o vida</option><option value="habilidad">Habilidad</option></select></label>
+      </div>
+      <p class="filtros__cuenta" data-cuenta aria-live="polite">124 ajustes</p>
+    </form>
+
+    <ul class="parche" data-parche>
+      <li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="gaviota ladrona al entrar, mira las 3 primeras cartas del mazo enemigo. puedes enviar 1 al fondo. si controlas otro corsario armado, genera 1 botin. al infligir dano de combate al comandante rival por primera vez en tu turno, genera 1 botin.">
+  <h2>Gaviota Ladrona</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>Al entrar, mira las 3 primeras cartas del mazo enemigo. Puedes enviar 1 al fondo. Si controlas otro corsario armado, genera 1 botín.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">2/1</b></p><p>Al infligir daño de combate al comandante rival por primera vez en tu turno, genera 1 botín.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="divergente" data-cambios="habilidad" data-texto="cartografa de las nubes la primera vez que gastas 2 o mas botines en una accion de tu turno, mira y reordena las 3 primeras de tu mazo. la primera vez que gastes 2 o mas botines en una accion de tu turno, roba 1 carta y descarta 1.">
+  <h2>Cartógrafa de las Nubes</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>La primera vez que gastas 2 o más botines en una acción de tu turno, mira y reordena las 3 primeras de tu mazo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>La primera vez que gastes 2 o más botines en una acción de tu turno, roba 1 carta y descarta 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="support" data-cara="primaria" data-cambios="coste habilidad" data-texto="taberna al inicio de tu turno, cura 1 pv al comandante. al inicio de tu turno cura 1 pv al comandante. si gastaste al menos 2 botines en tu turno anterior, cura 2 en su lugar.">
+  <h2>Taberna</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Apoyo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Al inicio de tu turno, cura 1 PV al comandante.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">2</b></p><p>Al inicio de tu turno cura 1 PV al comandante. Si gastaste al menos 2 botines en tu turno anterior, cura 2 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="artillero pulpo la primera vez que equipas a otro corsario propio con un arma en tu turno, genera 1 botin. una vez por jugador y turno. la primera vez que equipes un arma a otro corsario propio en tu turno, genera 1 botin e inflige 1 de dano a la criatura rival con menos pv. una vez por jugador y turno.">
+  <h2>Artillero Pulpo</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>La primera vez que equipas a otro corsario propio con un arma en tu turno, genera 1 botín. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/2</b></p><p>La primera vez que equipes un arma a otro corsario propio en tu turno, genera 1 botín e inflige 1 de daño a la criatura rival con menos PV. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="artillero pulpo la primera vez que equipas un arma a otro corsario propio durante tu turno, si tienes al menos 1 botin, gasta 1 e inflige 1 de dano a la criatura enemiga con menos pv. una vez por jugador y turno; no gasta si no hay enemigo. al entrar, inflige 1 de dano a una criatura enemiga. puedes gastar 1 botin para infligir 2 en su lugar.">
+  <h2>Artillero Pulpo</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>La primera vez que equipas un arma a otro corsario propio durante tu turno, si tienes al menos 1 botín, gasta 1 e inflige 1 de daño a la criatura enemiga con menos PV. Una vez por jugador y turno; no gasta si no hay enemigo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Al entrar, inflige 1 de daño a una criatura enemiga. Puedes gastar 1 botín para infligir 2 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="primaria" data-cambios="atq/pv habilidad" data-texto="piloto de la brecha al entrar, puedes gastar 1 botin para abrir la divergencia durante 2 turnos. al entrar, puedes gastar 1 botin para abrir la divergencia durante 2 turnos. si lo haces, gana asalto contra criaturas este turno.">
+  <h2>Piloto de la Brecha</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al entrar, puedes gastar 1 botín para abrir La Divergencia durante 2 turnos.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/2</b></p><p>Al entrar, puedes gastar 1 botín para abrir La Divergencia durante 2 turnos. Si lo haces, gana Asalto contra criaturas este turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="raya relampago asalto. con arco del vendaval, su primer ataque contra criaturas del turno de invocacion roba 1 carta si elimina al objetivo. asalto contra criaturas. su primera eliminacion al atacar durante su turno de invocacion roba 1 carta.">
+  <h2>Raya Relámpago</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/2</b></p><p>Asalto. Con Arco del Vendaval, su primer ataque contra criaturas del turno de invocación roba 1 carta si elimina al objetivo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/2</b></p><p>Asalto contra criaturas. Su primera eliminación al atacar durante su turno de invocación roba 1 carta.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="raya relampago asalto. con arco del vendaval equipado, su primer ataque contra una criatura durante el turno de invocacion inflige 1 dano adicional. asalto. su primer ataque contra una criatura en el turno en que entra inflige 1 de dano adicional.">
+  <h2>Raya Relámpago</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/2</b></p><p>Asalto. Con Arco del Vendaval equipado, su primer ataque contra una criatura durante el turno de invocación inflige 1 daño adicional.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>3/2</b></p><p>Asalto. Su primer ataque contra una criatura en el turno en que entra inflige 1 de daño adicional.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="refuerzos roba 2 cartas. roba 2 cartas. si una criatura propia con asalto elimino una criatura rival este turno, genera 1 botin.">
+  <h2>Refuerzos</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Roba 2 cartas.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b></p><p>Roba 2 cartas. Si una criatura propia con Asalto eliminó una criatura rival este turno, genera 1 botín.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="tortuga tesoreria la primera vez que equipas un objeto de coste impreso 3 o mas en tu turno, si tienes 3 botines o mas, cura 2 pv a tu comandante. defensor. al equipar tu primer objeto de coste impreso 3 o mas en tu turno, cura 2 pv a tu comandante.">
+  <h2>Tortuga Tesorería</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>2/5</b></p><p>La primera vez que equipas un objeto de coste impreso 3 o más en tu turno, si tienes 3 botines o más, cura 2 PV a tu comandante.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">2/6</b></p><p>Defensor. Al equipar tu primer objeto de coste impreso 3 o más en tu turno, cura 2 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="domador de tormentas la primera criatura propia con asalto que elimina atacando a otra criatura en su turno de invocacion genera 1 botin. una vez por jugador y turno. la primera eliminacion atacando de un aliado con asalto en tu turno genera 2 botines. una vez por jugador y turno.">
+  <h2>Domador de Tormentas</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>5</b> · <b>4/5</b></p><p>La primera criatura propia con Asalto que elimina atacando a otra criatura en su turno de invocación genera 1 botín. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>5</b> · <b class="cambio__nuevo">5/4</b></p><p>La primera eliminación atacando de un aliado con Asalto en tu turno genera 2 botines. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="sky" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="aerion, azote de los cielos asalto. al entrar, con otro corsario propio, genera 1 botin. con botas del vendaval, su primera eliminacion atacando en tu turno roba 1 carta. asalto contra criaturas. su primera eliminacion atacando en tu turno genera 2 botines.">
+  <h2>Aerion, Azote de los Cielos</h2>
+  <p class="cambio__meta">Corsarios del Cielo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>5/5</b></p><p>Asalto. Al entrar, con otro corsario propio, genera 1 botín. Con Botas del Vendaval, su primera eliminación atacando en tu turno roba 1 carta.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">6/5</b></p><p>Asalto contra criaturas. Su primera eliminación atacando en tu turno genera 2 botines.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="aprendiz de las eras al entrar, si tienes una cuenta atras pendiente, mira las 3 primeras de tu mazo y ordenalas. al resolver tu primera cuenta atras de cada turno, mira las 2 primeras cartas de tu mazo y ordenalas.">
+  <h2>Aprendiz de las Eras</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>Al entrar, si tienes una cuenta atrás pendiente, mira las 3 primeras de tu mazo y ordénalas.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">2/1</b></p><p>Al resolver tu primera cuenta atrás de cada turno, mira las 2 primeras cartas de tu mazo y ordénalas.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="spell" data-cara="primaria" data-cambios="coste habilidad" data-texto="profecia de la ruptura cuenta atras 2: destruye el objeto enemigo seleccionado al jugarla, si sigue equipado a la misma instancia de criatura. cuenta atras 2. destruye el objeto enemigo marcado si sigue equipado a la misma criatura. si ya no esta alli, mira las 2 primeras cartas de tu mazo y ordenalas.">
+  <h2>Profecía de la Ruptura</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Cuenta atrás 2: destruye el objeto enemigo seleccionado al jugarla, si sigue equipado a la misma instancia de criatura.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">1</b></p><p>Cuenta atrás 2. Destruye el objeto enemigo marcado si sigue equipado a la misma criatura. Si ya no está allí, mira las 2 primeras cartas de tu mazo y ordénalas.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="archivista del retorno el primer lote de cartas que termina su reciclaje en tu turno permite mirar y reordenar las 2 primeras de tu mazo. la primera vez que termine un reciclaje propio en tu turno, roba 1 y descarta 1.">
+  <h2>Archivista del Retorno</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>El primer lote de cartas que termina su reciclaje en tu turno permite mirar y reordenar las 2 primeras de tu mazo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">1/4</b></p><p>La primera vez que termine un reciclaje propio en tu turno, roba 1 y descarta 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="support" data-cara="primaria" data-cambios="coste habilidad" data-texto="observatorio al inicio de tu turno, cura 1 pv a tu comandante si hay una cuenta atras pendiente. al resolverse tu primera cuenta atras en tu turno, cura 2 pv a tu comandante.">
+  <h2>Observatorio</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Apoyo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Al inicio de tu turno, cura 1 PV a tu comandante si hay una cuenta atrás pendiente.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">2</b></p><p>Al resolverse tu primera cuenta atrás en tu turno, cura 2 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="centinela astral custodio del observatorio. si tienes una cuenta atras pendiente, tiene defensor.">
+  <h2>Centinela Astral</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Custodio del observatorio.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Si tienes una cuenta atrás pendiente, tiene Defensor.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="doble de un instante al entrar, programa en 1 turno propio: mira las 3 primeras de tu mazo, roba 1 y devuelve las demas al fondo. al entrar o transformarse, programa a 1 turno propio robar 1 carta. una vez por copia y combate.">
+  <h2>Doble de un Instante</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>Al entrar, programa en 1 turno propio: mira las 3 primeras de tu mazo, roba 1 y devuelve las demás al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/3</b></p><p>Al entrar o transformarse, programa a 1 turno propio robar 1 carta. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="guardian de los segundos defensor puro. la primera cuenta atras propia que se resuelve en cada turno le concede escudo, si no tiene. defensor. la primera cuenta atras propia resuelta cada turno le concede escudo si no tiene.">
+  <h2>Guardián de los Segundos</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>0/5</b></p><p>Defensor puro. La primera cuenta atrás propia que se resuelve en cada turno le concede Escudo, si no tiene.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">2/5</b></p><p>Defensor. La primera cuenta atrás propia resuelta cada turno le concede Escudo si no tiene.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="pagina perdida roba 2 cartas. roba 1 carta. programa con cuenta atras 1 robar otras 2.">
+  <h2>Página Perdida</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Roba 2 cartas.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b></p><p>Roba 1 carta. Programa con cuenta atrás 1 robar otras 2.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="portador del reloj con anillo del tiempo, tu primera profecia resuelta cada turno adelanta 1 turno una carta propia del reciclaje, minimo 1. al resolver tu primera profecia del turno, adelanta 1 turno una carta de tu reciclaje, minimo 1.">
+  <h2>Portador del Reloj</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/5</b></p><p>Con Anillo del Tiempo, tu primera profecía resuelta cada turno adelanta 1 turno una carta propia del reciclaje, mínimo 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">3/6</b></p><p>Al resolver tu primera profecía del turno, adelanta 1 turno una carta de tu reciclaje, mínimo 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="portador del reloj la primera vez que se le equipa anillo del tiempo en tu turno, acelera 1 turno tu cuenta atras mas antigua. al entrar, adelanta 1 turno tu cuenta atras mas antigua.">
+  <h2>Portador del Reloj</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/5</b></p><p>La primera vez que se le equipa Anillo del Tiempo en tu turno, acelera 1 turno tu cuenta atrás más antigua.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b>3/5</b></p><p>Al entrar, adelanta 1 turno tu cuenta atrás más antigua.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="viajera del manana mientras el rival tenga una cuenta atras pendiente, gana +1 atq. la primera cuenta atras rival resuelta en su turno cura 1 pv a tu comandante. al resolverse la primera cuenta atras de cualquier jugador cada turno, cura 2 pv a tu comandante.">
+  <h2>Viajera del Mañana</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Mientras el rival tenga una cuenta atrás pendiente, gana +1 ATQ. La primera cuenta atrás rival resuelta en su turno cura 1 PV a tu comandante.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">4/4</b></p><p>Al resolverse la primera cuenta atrás de cualquier jugador cada turno, cura 2 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="viajera del manana al entrar, si el rival tiene una cuenta atras pendiente, marca la mas antigua. mientras esa cuenta siga pendiente y esta criatura este en mesa, gana +1 atq. cuando se resuelva, si esta criatura sigue en mesa, cura 2 pv a tu comandante. al entrar, cura 2 pv a tu comandante. si tienes una cuenta atras pendiente, cura 3 en su lugar.">
+  <h2>Viajera del Mañana</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Al entrar, si el rival tiene una cuenta atrás pendiente, marca la más antigua. Mientras esa cuenta siga pendiente y esta criatura esté en mesa, gana +1 ATQ. Cuando se resuelva, si esta criatura sigue en mesa, cura 2 PV a tu comandante.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Al entrar, cura 2 PV a tu comandante. Si tienes una cuenta atrás pendiente, cura 3 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="time" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="aeternus, la hora viviente al entrar, programa en 2 turnos propios: roba 2 cartas y descarta 1. con anillo del tiempo, tu primera devolucion desde reciclaje en tu turno cura 2 pv a esta criatura. al entrar o transformarse, adelanta 1 turno todas tus cuentas atras pendientes. una vez por copia y combate.">
+  <h2>Aeternus, la Hora Viviente</h2>
+  <p class="cambio__meta">Cronistas del Tiempo · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>4/6</b></p><p>Al entrar, programa en 2 turnos propios: roba 2 cartas y descarta 1. Con Anillo del Tiempo, tu primera devolución desde reciclaje en tu turno cura 2 PV a esta criatura.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">5/7</b></p><p>Al entrar o transformarse, adelanta 1 turno todas tus cuentas atrás pendientes. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="totem del carrusel defensor puro. tu primera tirada exitosa a 4+ en tu turno le concede escudo, si no tiene. una vez por despliegue. defensor. tu primer exito a 4+ en tu turno inflige 1 de dano a la criatura rival con menos pv. una vez por jugador y turno.">
+  <h2>Tótem del Carrusel</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>0/4</b></p><p>Defensor puro. Tu primera tirada exitosa a 4+ en tu turno le concede Escudo, si no tiene. Una vez por despliegue.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">1/4</b></p><p>Defensor. Tu primer éxito a 4+ en tu turno inflige 1 de daño a la criatura rival con menos PV. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="urraca de los augurios al entrar, dado 4+: mira las 3 primeras cartas de tu mazo, roba 1 y coloca las otras al fondo. si falla, mira y reordena las 2 primeras. la primera tirada propia fallida a 4+ en tu turno permite mirar y reordenar las 2 primeras cartas de tu mazo.">
+  <h2>Urraca de los Augurios</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>Al entrar, dado 4+: mira las 3 primeras cartas de tu mazo, roba 1 y coloca las otras al fondo. Si falla, mira y reordena las 2 primeras.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">2/1</b></p><p>La primera tirada propia fallida a 4+ en tu turno permite mirar y reordenar las 2 primeras cartas de tu mazo.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="bufon al entrar, dado 4+: gana +1 atq permanente. al entrar, dado 4+ para ganar +1 atq permanente. si falla, mira la primera carta de tu mazo y puedes enviarla al fondo.">
+  <h2>Bufón</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/2</b></p><p>Al entrar, dado 4+: gana +1 ATQ permanente.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>2/2</b></p><p>Al entrar, dado 4+ para ganar +1 ATQ permanente. Si falla, mira la primera carta de tu mazo y puedes enviarla al fondo.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="guardia de feria defensor puro. no ataca ni contraataca. al entrar, dado 4+: gana +1 pv maximos y actuales. defensor puro. al entrar, dado 4+ para ganar escudo. si falla, cura 1 pv a tu comandante.">
+  <h2>Guardia de Feria</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>0/5</b></p><p>Defensor puro. No ataca ni contraataca. Al entrar, dado 4+: gana +1 PV máximos y actuales.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>0/5</b></p><p>Defensor puro. Al entrar, dado 4+ para ganar Escudo. Si falla, cura 1 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="juego limpio cura 3 pv a un aliado o comandante. cura 3 pv a una criatura aliada. si fallaste una tirada este turno, cura ademas 2 pv a tu comandante.">
+  <h2>Juego Limpio</h2>
+  <p class="cambio__meta">Gremio del Azar · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Cura 3 PV a un aliado o comandante.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>Cura 3 PV a una criatura aliada. Si fallaste una tirada este turno, cura además 2 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="tragafuegos sin suerte la primera tirada propia fallida a 4+ de cada turno le cura 1 pv. tras tu primer fallo a 4+ en tu turno, cura 2 pv a esta criatura.">
+  <h2>Tragafuegos sin Suerte</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/2</b></p><p>La primera tirada propia fallida a 4+ de cada turno le cura 1 PV.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">3/2</b></p><p>Tras tu primer fallo a 4+ en tu turno, cura 2 PV a esta criatura.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="acrobata de cuerda floja al atacar a una criatura, dado 4+: inflige 1 dano adicional; si falla, cura 1 pv a este acrobata. con dado del destino, el exito inflige 2. al atacar a una criatura, dado 4+ para infligir 1 dano adicional. si falla y sobrevive, cura 2 pv propios.">
+  <h2>Acróbata de Cuerda Floja</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Al atacar a una criatura, dado 4+: inflige 1 daño adicional; si falla, cura 1 PV a este acróbata. Con Dado del Destino, el éxito inflige 2.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/2</b></p><p>Al atacar a una criatura, dado 4+ para infligir 1 daño adicional. Si falla y sobrevive, cura 2 PV propios.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="acrobata de cuerda floja al atacar a una criatura, dado 4+: inflige 1 dano adicional durante ese ataque; 2 con dado del destino equipado. al atacar a una criatura, tira un dado. con 4 o mas, inflige 1 de dano adicional.">
+  <h2>Acróbata de Cuerda Floja</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Al atacar a una criatura, dado 4+: inflige 1 daño adicional durante ese ataque; 2 con Dado del Destino equipado.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Al atacar a una criatura, tira un dado. Con 4 o más, inflige 1 de daño adicional.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="escarabajo del seis la primera tirada propia a 4+ con un 1 natural cada turno permite robar 1 carta. en tu primera tirada natural de 1 o 6 de cada turno, roba 1 carta. una vez por jugador y turno.">
+  <h2>Escarabajo del Seis</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>La primera tirada propia a 4+ con un 1 natural cada turno permite robar 1 carta.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/4</b></p><p>En tu primera tirada natural de 1 o 6 de cada turno, roba 1 carta. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="reparto roba 2 cartas. roba 2 cartas. si ya fallaste una tirada a 4+ este turno, mira la primera carta de tu mazo y puedes enviarla al fondo.">
+  <h2>Reparto</h2>
+  <p class="cambio__meta">Gremio del Azar · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Roba 2 cartas.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b></p><p>Roba 2 cartas. Si ya fallaste una tirada a 4+ este turno, mira la primera carta de tu mazo y puedes enviarla al fondo.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="primaria" data-cambios="atq/pv habilidad" data-texto="crupier mayor al entrar, prepara +1 para tu proxima tirada, maximo 6 (no acumulable). al entrar, prepara +1 para tu proxima tirada, maximo 6 y sin acumular. si ese punto convierte un fallo en exito, roba una carta.">
+  <h2>Crupier Mayor</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Al entrar, prepara +1 para tu próxima tirada, máximo 6 (no acumulable).</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">3/5</b></p><p>Al entrar, prepara +1 para tu próxima tirada, máximo 6 y sin acumular. Si ese punto convierte un fallo en éxito, roba una carta.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="saboteador de atracciones al entrar, dado 4+: mira las 3 primeras cartas enemigas y copia 1 no energetica de coste maximo 2. si falla, roba 1 y descarta 1. al entrar o transformarse, dado 4+ para destruir un apoyo rival de coste 3 o menos. si falla o no hay objetivo, roba 1 y descarta 1. una vez por copia y combate.">
+  <h2>Saboteador de Atracciones</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Al entrar, dado 4+: mira las 3 primeras cartas enemigas y copia 1 no energética de coste máximo 2. Si falla, roba 1 y descarta 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">4/3</b></p><p>Al entrar o transformarse, dado 4+ para destruir un apoyo rival de coste 3 o menos. Si falla o no hay objetivo, roba 1 y descarta 1. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="campeon del azar duelista veterano. la primera vez que falles una tirada a 4+ en tu turno, gana +2 atq hasta el final de ese turno.">
+  <h2>Campeón del Azar</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>5/6</b></p><p>Duelista veterano.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b>5/6</b></p><p>La primera vez que falles una tirada a 4+ en tu turno, gana +2 ATQ hasta el final de ese turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="chance" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="coloso de la mala fortuna la primera tirada propia exitosa a 4+ de cada turno inflige 1 dano a la criatura enemiga con menos pv. en tu primera tirada a 4+ de cada turno, si aciertas inflige 2 de dano a la criatura rival con menos pv. si fallas, cura 2 pv a tu comandante.">
+  <h2>Coloso de la Mala Fortuna</h2>
+  <p class="cambio__meta">Gremio del Azar · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>4/6</b></p><p>La primera tirada propia exitosa a 4+ de cada turno inflige 1 daño a la criatura enemiga con menos PV.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">5/6</b></p><p>En tu primera tirada a 4+ de cada turno, si aciertas inflige 2 de daño a la criatura rival con menos PV. Si fallas, cura 2 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="recolectora de micelios al entrar, mira las 3 primeras cartas de tu mazo. lleva una bestia a tu mano; devuelve el resto al fondo. al entrar o transformarse, mira las 2 primeras cartas de tu mazo. lleva una bestia a tu mano y pon el resto al fondo. una vez por copia y combate.">
+  <h2>Recolectora de Micelios</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>Al entrar, mira las 3 primeras cartas de tu mazo. Lleva una Bestia a tu mano; devuelve el resto al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">2/1</b></p><p>Al entrar o transformarse, mira las 2 primeras cartas de tu mazo. Lleva una Bestia a tu mano y pon el resto al fondo. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="spell" data-cara="primaria" data-cambios="coste habilidad" data-texto="aullido inflige 1 a cada criatura rival; 2 si controlas una bestia. inflige 1 de dano a cada criatura rival. si controlas una bestia, inflige 1 adicional a una de ellas a tu eleccion.">
+  <h2>Aullido</h2>
+  <p class="cambio__meta">Guardia del Hambre · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Inflige 1 a cada criatura rival; 2 si controlas una bestia.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">2</b></p><p>Inflige 1 de daño a cada criatura rival. Si controlas una Bestia, inflige 1 adicional a una de ellas a tu elección.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="caceria ritual inflige 2 a una criatura rival y obtienes 2 alimentos. inflige 2 de dano a una criatura rival. si la eliminas, obten 3 alimentos. si sobrevive, obten 1.">
+  <h2>Cacería ritual</h2>
+  <p class="cambio__meta">Guardia del Hambre · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Inflige 2 a una criatura rival y obtienes 2 alimentos.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>Inflige 2 de daño a una criatura rival. Si la eliminas, obtén 3 alimentos. Si sobrevive, obtén 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="support" data-cara="primaria" data-cambios="habilidad" data-texto="fogon del cazador tras alimentar bestias y resolver corrales, si tienes al menos 3 alimentos y una bestia propia herida, gasta 1 para curar 2 pv a la mas herida. una vez por jugador y turno. tras alimentar a las bestias y resolver corrales, puedes gastar 1 alimento para curar 2 pv a tu bestia mas herida. una vez por jugador y turno.">
+  <h2>Fogón del Cazador</h2>
+  <p class="cambio__meta">Guardia del Hambre · Apoyo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Tras alimentar bestias y resolver corrales, si tienes al menos 3 alimentos y una bestia propia herida, gasta 1 para curar 2 PV a la más herida. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>Tras alimentar a las Bestias y resolver corrales, puedes gastar 1 alimento para curar 2 PV a tu Bestia más herida. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="lince de raiz bestia. consume 1 alimento; si come, gana +1 atq este turno. con colgante de vitalidad, cura ademas 1 pv. sin alimento, regla de inanicion. bestia. consume 1 alimento. si come, gana +1 atq este turno y cura 1 pv propio. si falta, sufre inanicion.">
+  <h2>Lince de Raíz</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Bestia. Consume 1 alimento; si come, gana +1 ATQ este turno. Con Colgante de Vitalidad, cura además 1 PV. Sin alimento, regla de inanición.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">3/2</b></p><p>Bestia. Consume 1 alimento. Si come, gana +1 ATQ este turno y cura 1 PV propio. Si falta, sufre inanición.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="lince de raiz bestia. consume 1 alimento al inicio de su turno y, si come, cura 1 pv; cura 2 con colgante de vitalidad equipado. sin alimento aplica la regla de inanicion vigente. bestia. al inicio de tu turno consume 1 alimento. si come, recupera 1 pv. si no, sufre inanicion.">
+  <h2>Lince de Raíz</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Bestia. Consume 1 alimento al inicio de su turno y, si come, cura 1 PV; cura 2 con Colgante de Vitalidad equipado. Sin alimento aplica la regla de inanición vigente.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Bestia. Al inicio de tu turno consume 1 alimento. Si come, recupera 1 PV. Si no, sufre inanición.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="nodriza de oseznos la primera vez por turno propio que tu corral zaveth invoca un osezno, obten 1 alimento. el primer osezno que invoques en tu turno recibe +1 pv maximo y actual y genera 1 alimento. una vez por jugador y turno.">
+  <h2>Nodriza de Oseznos</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>La primera vez por turno propio que tu Corral Zaveth invoca un Osezno, obtén 1 alimento.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/4</b></p><p>El primer Osezno que invoques en tu turno recibe +1 PV máximo y actual y genera 1 alimento. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="rastreador de cicatrices furia. con hacha del verdugo, su primera eliminacion atacando en tu turno roba 1 carta. furia. la primera vez que elimina atacando a una criatura herida en tu turno, roba 1 carta.">
+  <h2>Rastreador de Cicatrices</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Furia. Con Hacha del Verdugo, su primera eliminación atacando en tu turno roba 1 carta.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/3</b></p><p>Furia. La primera vez que elimina atacando a una criatura herida en tu turno, roba 1 carta.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="rastreador de cicatrices furia. si lleva hacha del verdugo, al eliminar una criatura atacando obtiene 1 alimento, una vez por turno. furia. la primera vez que elimina a una criatura atacando en tu turno, obten 1 alimento.">
+  <h2>Rastreador de Cicatrices</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Furia. Si lleva Hacha del Verdugo, al eliminar una criatura atacando obtiene 1 alimento, una vez por turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Furia. La primera vez que elimina a una criatura atacando en tu turno, obtén 1 alimento.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="tortuga despensa defensor puro. provocar. tras el primer dano de combate positivo que sobrevive cada turno, cura 1 pv a otra bestia propia herida. pierde defensor y provocar. su primera eliminacion al atacar en tu turno genera 2 alimentos.">
+  <h2>Tortuga Despensa</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>0/6</b></p><p>Defensor puro. Provocar. Tras el primer daño de combate positivo que sobrevive cada turno, cura 1 PV a otra Bestia propia herida.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/5</b></p><p>Pierde Defensor y Provocar. Su primera eliminación al atacar en tu turno genera 2 alimentos.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="matrona de hongos tras alimentar bestias, si al menos una comio, mira las 2 primeras cartas de tu mazo y ordenalas. una vez por jugador y turno. tras alimentar a las bestias, si al menos dos comieron, roba 1 carta. una vez por jugador y turno.">
+  <h2>Matrona de Hongos</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>5</b> · <b>3/5</b></p><p>Tras alimentar bestias, si al menos una comió, mira las 2 primeras cartas de tu mazo y ordénalas. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>5</b> · <b class="cambio__nuevo">3/6</b></p><p>Tras alimentar a las Bestias, si al menos dos comieron, roba 1 carta. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="hunger" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="grom, jabali de la montana bestia. consume 2 alimentos; si come, gana +2 atq este turno. con hacha del verdugo, su primera eliminacion atacando cada turno cura 2 pv. sin alimento, regla de inanicion. bestia. consume 2 alimentos. si come, hasta 2 puntos de dano sobrante de su primer ataque contra una criatura este turno pasan al comandante rival. si falta, sufre inanicion.">
+  <h2>Grom, Jabalí de la Montaña</h2>
+  <p class="cambio__meta">Guardia del Hambre · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>5/7</b></p><p>Bestia. Consume 2 alimentos; si come, gana +2 ATQ este turno. Con Hacha del Verdugo, su primera eliminación atacando cada turno cura 2 PV. Sin alimento, regla de inanición.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">7/6</b></p><p>Bestia. Consume 2 alimentos. Si come, hasta 2 puntos de daño sobrante de su primer ataque contra una criatura este turno pasan al comandante rival. Si falta, sufre inanición.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="arponera del estuario con un arma, su primer ataque a una criatura equipada inflige 1 dano adicional. con arma, su primer ataque de cada turno a una criatura equipada inflige 2 de dano adicional.">
+  <h2>Arponera del Estuario</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Con un arma, su primer ataque a una criatura equipada inflige 1 daño adicional.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">3/2</b></p><p>Con arma, su primer ataque de cada turno a una criatura equipada inflige 2 de daño adicional.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="concha de aguaclara defensor puro. al perder su escudo por dano, roba 1 carta. una vez por jugador y turno. defensor. puede atacar. al perder su escudo por dano, roba 1 carta. una vez por jugador y turno.">
+  <h2>Concha de Aguaclara</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>0/5</b></p><p>Defensor puro. Al perder su Escudo por daño, roba 1 carta. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">1/5</b></p><p>Defensor. Puede atacar. Al perder su Escudo por daño, roba 1 carta. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="carga de aguaclara hasta dos criaturas propias con arma elegidas ganan +2 atq hasta el fin de este turno. si controlas un defensor, puedes dar +1 atq este turno a otra criatura propia que pueda atacar y no lleve arma. hasta dos criaturas aliadas ganan +1 atq este turno. las equipadas ganan +2 en su lugar.">
+  <h2>Carga de Aguaclara</h2>
+  <p class="cambio__meta">Lago Azul · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Hasta dos criaturas propias con arma elegidas ganan +2 ATQ hasta el fin de este turno. Si controlas un defensor, puedes dar +1 ATQ este turno a otra criatura propia que pueda atacar y no lleve arma.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b></p><p>Hasta dos criaturas aliadas ganan +1 ATQ este turno. Las equipadas ganan +2 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="guardavidas de aguaclara al entrar, mira las 3 primeras cartas de tu mazo. lleva 1 criatura a tu mano; devuelve el resto al fondo. al entrar o transformarse, mira las 3 primeras cartas de tu mazo. lleva una criatura a tu mano y pon el resto al fondo. una vez por copia y combate.">
+  <h2>Guardavidas de Aguaclara</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>Al entrar, mira las 3 primeras cartas de tu mazo. Lleva 1 criatura a tu mano; devuelve el resto al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/3</b></p><p>Al entrar o transformarse, mira las 3 primeras cartas de tu mazo. Lleva una criatura a tu mano y pon el resto al fondo. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="juramentado de la marea tras la primera curacion efectiva de otra criatura propia en tu turno, recupera 1 pv a tu comandante. la primera vez que cures a otra criatura en tu turno, cura 2 pv a tu comandante.">
+  <h2>Juramentado de la Marea</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Tras la primera curación efectiva de otra criatura propia en tu turno, recupera 1 PV a tu comandante.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/3</b></p><p>La primera vez que cures a otra criatura en tu turno, cura 2 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="divergente" data-cambios="habilidad" data-texto="tallista de coral una vez por turno, cuando equipas otro defensor propio, dale escudo si no tiene. la primera vez que equipas a otro aliado en tu turno, dale escudo si es defensor. si no, dale +1 atq este turno.">
+  <h2>Tallista de Coral</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>Una vez por turno, cuando equipas otro defensor propio, dale Escudo si no tiene.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>La primera vez que equipas a otro aliado en tu turno, dale Escudo si es defensor. Si no, dale +1 ATQ este turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="tallista de coral la primera vez por turno que un defensor de tu lado equipado sobrevive a dano de combate, cura 1 pv a ese defensor; 2 si lleva escudo real. la primera vez por turno que un defensor aliado sobrevive a dano de combate, curalo 1 pv.">
+  <h2>Tallista de Coral</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>La primera vez por turno que un defensor de tu lado equipado sobrevive a daño de combate, cura 1 PV a ese defensor; 2 si lleva Escudo Real.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>La primera vez por turno que un defensor aliado sobrevive a daño de combate, cúralo 1 PV.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="grifo de la aurora defensor. escudo. mientras tenga espada del alba, reduce en 1 el primer dano de combate positivo recibido cada turno. defensor. reduce en 1 el primer dano de combate que recibe cada turno.">
+  <h2>Grifo de la Aurora</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>5</b> · <b>4/5</b></p><p>Defensor. Escudo. Mientras tenga Espada del Alba, reduce en 1 el primer daño de combate positivo recibido cada turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>5</b> · <b class="cambio__nuevo">5/5</b></p><p>Defensor. Reduce en 1 el primer daño de combate que recibe cada turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="grifo de la aurora defensor. escudo. mientras lleve espada del alba, obtiene represalia; no acumula otra represalia. defensor. escudo. mientras tenga un arma, obtiene represalia.">
+  <h2>Grifo de la Aurora</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>5</b> · <b>4/5</b></p><p>Defensor. Escudo. Mientras lleve Espada del Alba, obtiene Represalia; no acumula otra Represalia.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>5</b> · <b>4/5</b></p><p>Defensor. Escudo. Mientras tenga un arma, obtiene Represalia.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="blue" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="aldren, coloso del lago defensor. la primera vez por turno que muere otro defensor propio, gana +1 atq este turno. defensor. al entrar en divergencia o transformarse, concede escudo a otro defensor propio sin escudo. una vez por copia y combate.">
+  <h2>Aldren, Coloso del Lago</h2>
+  <p class="cambio__meta">Lago Azul · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>4/7</b></p><p>Defensor. La primera vez por turno que muere otro defensor propio, gana +1 ATQ este turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">6/8</b></p><p>Defensor. Al entrar en Divergencia o transformarse, concede Escudo a otro defensor propio sin Escudo. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="nido andante la primera vez por turno propio que una alimana tuya muere con un hueco libre, invoca una alimana 1/1. una vez por jugador y turno. defensor puro. la primera muerte de otra alimana propia en tu turno invoca una alimana 1/1 si hay espacio. una vez por jugador y turno.">
+  <h2>Nido Andante</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>La primera vez por turno propio que una Alimaña tuya muere con un hueco libre, invoca una Alimaña 1/1. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">0/3</b></p><p>Defensor puro. La primera muerte de otra Alimaña propia en tu turno invoca una Alimaña 1/1 si hay espacio. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="nido andante la primera vez que equipas a otra criatura propia durante tu turno, si no controlas ninguna alimana y queda un hueco, invoca una alimana 1/1. una vez por jugador y turno. al entrar, invoca una alimana 1/1 si hay espacio.">
+  <h2>Nido Andante</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>La primera vez que equipas a otra criatura propia durante tu turno, si no controlas ninguna Alimaña y queda un hueco, invoca una Alimaña 1/1. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>Al entrar, invoca una Alimaña 1/1 si hay espacio.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="boca del sumidero la primera vez que sacrificas otra criatura en tu turno, roba 1 carta y descarta 1. el primer sacrificio de otra criatura propia en tu turno te permite robar 1 carta. una vez por jugador y turno.">
+  <h2>Boca del Sumidero</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>1/3</b></p><p>La primera vez que sacrificas otra criatura en tu turno, roba 1 carta y descarta 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">2/2</b></p><p>El primer sacrificio de otra criatura propia en tu turno te permite robar 1 carta. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="emboscada inflige 1 a una criatura rival. dado 3+: 2 mas. inflige 2 a una criatura rival. si controlas una alimana, inflige 3 en su lugar.">
+  <h2>Emboscada</h2>
+  <p class="cambio__meta">Mando Sombra · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Inflige 1 a una criatura rival. Dado 3+: 2 más.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>Inflige 2 a una criatura rival. Si controlas una Alimaña, inflige 3 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="flautista de los tuneles en tu primer ataque con una alimana cada turno propio, inflige 1 dano adicional al objetivo criatura. el primer ataque de una alimana propia contra una criatura en tu turno inflige 2 de dano adicional.">
+  <h2>Flautista de los Túneles</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>En tu primer ataque con una Alimaña cada turno propio, inflige 1 daño adicional al objetivo criatura.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">3/2</b></p><p>El primer ataque de una Alimaña propia contra una criatura en tu turno inflige 2 de daño adicional.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="manticora de hollin con daga umbria, su primer ataque contra una criatura herida ignora 1 punto de mitigacion de combate (no escudo). al atacar a una criatura herida, inflige 1 de dano adicional.">
+  <h2>Mantícora de Hollín</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Con Daga Umbría, su primer ataque contra una criatura herida ignora 1 punto de mitigación de combate (no Escudo).</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/2</b></p><p>Al atacar a una criatura herida, inflige 1 de daño adicional.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="manticora de hollin al atacar a una criatura herida, gana +1 atq durante el ataque; si lleva daga umbria, gana +2 en su lugar. al atacar a una criatura herida, gana +1 atq durante el ataque.">
+  <h2>Mantícora de Hollín</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Al atacar a una criatura herida, gana +1 ATQ durante el ataque; si lleva Daga Umbría, gana +2 en su lugar.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Al atacar a una criatura herida, gana +1 ATQ durante el ataque.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="spell" data-cara="primaria" data-cambios="coste habilidad" data-texto="romper el cerco inflige 3 a una criatura, 5 si es defensora. inflige 3 de dano a una criatura enemiga, o 4 si es defensora.">
+  <h2>Romper el cerco</h2>
+  <p class="cambio__meta">Mando Sombra · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b></p><p>Inflige 3 a una criatura, 5 si es defensora.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">3</b></p><p>Inflige 3 de daño a una criatura enemiga, o 4 si es defensora.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="recolector de ecos asalto. al entrar, mira las 3 primeras cartas del mazo enemigo. puedes enviar 1 al fondo. asalto contra criaturas. tras su primera eliminacion atacando en tu turno, mira las 3 primeras cartas rivales y puedes enviar una al fondo.">
+  <h2>Recolector de Ecos</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/3</b></p><p>Asalto. Al entrar, mira las 3 primeras cartas del mazo enemigo. Puedes enviar 1 al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">4/3</b></p><p>Asalto contra criaturas. Tras su primera eliminación atacando en tu turno, mira las 3 primeras cartas rivales y puedes enviar una al fondo.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="recolector de ecos asalto. la primera vez que se le equipa capa de las sombras en tu turno, inflige 1 de dano a la criatura enemiga con menos pv. asalto. al entrar, inflige 1 de dano a la criatura enemiga con menos pv.">
+  <h2>Recolector de Ecos</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/3</b></p><p>Asalto. La primera vez que se le equipa Capa de las Sombras en tu turno, inflige 1 de daño a la criatura enemiga con menos PV.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b>3/3</b></p><p>Asalto. Al entrar, inflige 1 de daño a la criatura enemiga con menos PV.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="divergente" data-cambios="habilidad" data-texto="matriarca de la madriguera la primera vez que muere una alimana propia en tu turno, adelanta 1 turno un objeto propio del reciclaje, minimo 1. la primera vez que muera una alimana propia en tu turno, adelanta 1 turno un objeto propio del reciclaje (minimo 1). si ninguno puede avanzar, invoca una alimana 1/1 si hay espacio.">
+  <h2>Matriarca de la Madriguera</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>5</b> · <b>4/5</b></p><p>La primera vez que muere una Alimaña propia en tu turno, adelanta 1 turno un objeto propio del reciclaje, mínimo 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>5</b> · <b>4/5</b></p><p>La primera vez que muera una Alimaña propia en tu turno, adelanta 1 turno un objeto propio del reciclaje (mínimo 1). Si ninguno puede avanzar, invoca una Alimaña 1/1 si hay espacio.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="shadow" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="vesper, marea de dientes al entrar, roba 1 carta. con giovanni, mira las 3 primeras cartas del mazo enemigo y copia 1 no energetica de coste maximo 2. al entrar o transformarse, invoca hasta dos alimanas 1/1 en huecos libres. una vez por copia y combate.">
+  <h2>Vesper, Marea de Dientes</h2>
+  <p class="cambio__meta">Mando Sombra · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>4/6</b></p><p>Al entrar, roba 1 carta. Con Giovanni, mira las 3 primeras cartas del mazo enemigo y copia 1 no energética de coste máximo 2.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">5/6</b></p><p>Al entrar o transformarse, invoca hasta dos Alimañas 1/1 en huecos libres. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="spell" data-cara="primaria" data-cambios="coste" data-texto="colapso dimensional cierra la divergencia. cierra la divergencia.">
+  <h2>Colapso Dimensional</h2>
+  <p class="cambio__meta">Neutral · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Cierra La Divergencia.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">1</b></p><p>Cierra La Divergencia.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="costurera de corazas el primer objeto propio equipado que destruye el rival cada turno permite robar 1 carta y descartar 1. defensor puro. la primera destruccion directa de un objeto propio por el rival cada turno permite robar 1 y descartar 1.">
+  <h2>Costurera de Corazas</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/2</b></p><p>El primer objeto propio equipado que destruye el rival cada turno permite robar 1 carta y descartar 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">0/3</b></p><p>Defensor puro. La primera destrucción directa de un objeto propio por el rival cada turno permite robar 1 y descartar 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="spell" data-cara="primaria" data-cambios="coste" data-texto="desarme destruye un objeto enemigo equipado de coste impreso maximo 2. destruye un objeto enemigo equipado de coste impreso maximo 2.">
+  <h2>Desarme</h2>
+  <p class="cambio__meta">Neutral · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Destruye un objeto enemigo equipado de coste impreso máximo 2.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">1</b></p><p>Destruye un objeto enemigo equipado de coste impreso máximo 2.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="apicultor de la ruta al entrar, cura 1 pv a otra criatura aliada. si lleva armadura, mira las 2 primeras cartas de tu mazo y ordenalas. al entrar o transformarse, cura 2 pv a tu comandante. una vez por copia y combate.">
+  <h2>Apicultor de la Ruta</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>1/3</b></p><p>Al entrar, cura 1 PV a otra criatura aliada. Si lleva armadura, mira las 2 primeras cartas de tu mazo y ordénalas.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">2/3</b></p><p>Al entrar o transformarse, cura 2 PV a tu comandante. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="apicultor de la ruta al entrar, cura 2 pv a otra criatura aliada. si lleva una armadura, cura 1 pv a esa criatura y 1 pv a tu comandante en lugar de los 2. al entrar, cura 2 pv a otra criatura aliada. si esta equipada, cura 3 en su lugar.">
+  <h2>Apicultor de la Ruta</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>1/3</b></p><p>Al entrar, cura 2 PV a otra criatura aliada. Si lleva una armadura, cura 1 PV a esa criatura y 1 PV a tu comandante en lugar de los 2.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>1/3</b></p><p>Al entrar, cura 2 PV a otra criatura aliada. Si está equipada, cura 3 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="equipment" data-cara="primaria" data-cambios="habilidad" data-texto="arco del vendaval +1 atq. otro +1 atq durante su primer ataque contra criaturas del turno de invocacion. +1 atq. en su primer ataque a una criatura durante el turno de invocacion, gana otros +2 atq durante el ataque.">
+  <h2>Arco del Vendaval</h2>
+  <p class="cambio__meta">Neutral · Objeto · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>+1 ATQ. Otro +1 ATQ durante su primer ataque contra criaturas del turno de invocación.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>+1 ATQ. En su primer ataque a una criatura durante el turno de invocación, gana otros +2 ATQ durante el ataque.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="armadillo de caravana defensor puro. al entrar, mira las 2 primeras cartas de tu mazo y ordenalas. pierde defensor. asalto contra criaturas solo en el turno de invocacion. no recupera ataques gastados.">
+  <h2>Armadillo de Caravana</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>0/4</b></p><p>Defensor puro. Al entrar, mira las 2 primeras cartas de tu mazo y ordénalas.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">3/3</b></p><p>Pierde Defensor. Asalto contra criaturas solo en el turno de invocación. No recupera ataques gastados.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="support" data-cara="primaria" data-cambios="coste habilidad" data-texto="campamento humilde cura 1 pv al comandante durante los dos proximos inicios de turno. al inicio de tus dos proximos turnos cura 2 pv a tu comandante. tras la segunda cura, retira este apoyo al reciclaje.">
+  <h2>Campamento humilde</h2>
+  <p class="cambio__meta">Neutral · Apoyo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b></p><p>Cura 1 PV al comandante durante los dos próximos inicios de turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">2</b></p><p>Al inicio de tus dos próximos turnos cura 2 PV a tu comandante. Tras la segunda cura, retira este apoyo al reciclaje.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="equipment" data-cara="primaria" data-cambios="habilidad" data-texto="daga umbria +1 atq. la primera vez por turno que su portador ataca a una criatura que sobrevive al dano de combate, le inflige 1 de dano adicional. +1 atq. tras su primer ataque de cada turno contra una criatura que sobreviva al dano de combate, infligele 1 de dano. si ese punto la elimina, mira la primera carta de tu mazo y puedes enviarla al fondo.">
+  <h2>Daga Umbría</h2>
+  <p class="cambio__meta">Neutral · Objeto · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>+1 ATQ. La primera vez por turno que su portador ataca a una criatura que sobrevive al daño de combate, le inflige 1 de daño adicional.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>+1 ATQ. Tras su primer ataque de cada turno contra una criatura que sobreviva al daño de combate, inflígele 1 de daño. Si ese punto la elimina, mira la primera carta de tu mazo y puedes enviarla al fondo.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="desafio de honor elige una criatura enemiga equipada y una criatura propia capaz de atacar. inflige 1 de dano a la enemiga. si sigue equipada tras resolver el dano, tu criatura elegida gana +1 atq este turno. inflige 1 de dano a una criatura enemiga. si esta equipada, inflige 2 en su lugar.">
+  <h2>Desafío de Honor</h2>
+  <p class="cambio__meta">Neutral · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Elige una criatura enemiga equipada y una criatura propia capaz de atacar. Inflige 1 de daño a la enemiga. Si sigue equipada tras resolver el daño, tu criatura elegida gana +1 ATQ este turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>Inflige 1 de daño a una criatura enemiga. Si está equipada, inflige 2 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="habilidad" data-texto="guia de luciernagas al entrar, puedes enviar la primera carta de tu mazo al fondo y despues mirar la nueva primera carta. al inicio de tu turno, mira la primera carta de tu mazo y puedes enviarla al fondo.">
+  <h2>Guía de Luciérnagas</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Al entrar, puedes enviar la primera carta de tu mazo al fondo y después mirar la nueva primera carta.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Al inicio de tu turno, mira la primera carta de tu mazo y puedes enviarla al fondo.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="equipment" data-cara="primaria" data-cambios="habilidad" data-texto="hacha del verdugo +1 atq. durante un ataque contra una criatura herida al declarar objetivo, gana otro +1 atq. +1 atq. al atacar a una criatura que ya estaba herida al declarar el ataque, gana +2 atq adicionales durante ese ataque.">
+  <h2>Hacha del Verdugo</h2>
+  <p class="cambio__meta">Neutral · Objeto · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>+1 ATQ. Durante un ataque contra una criatura herida al declarar objetivo, gana otro +1 ATQ.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>+1 ATQ. Al atacar a una criatura que ya estaba herida al declarar el ataque, gana +2 ATQ adicionales durante ese ataque.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="herbolaria ambulante al entrar, cura 2 pv a tu comandante. al entrar, cura 2 pv a una criatura aliada distinta o a tu comandante.">
+  <h2>Herbolaria ambulante</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>1/2</b></p><p>Al entrar, cura 2 PV a tu comandante.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>1/2</b></p><p>Al entrar, cura 2 PV a una criatura aliada distinta o a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="primaria" data-cambios="coste habilidad" data-texto="herrero de frontera otra criatura aliada gana 1 atq este turno. al entrar, otra criatura aliada gana +1 atq este turno.">
+  <h2>Herrero de frontera</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/2</b></p><p>Otra criatura aliada gana 1 ATQ este turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b class="cambio__nuevo">2</b> · <b>2/2</b></p><p>Al entrar, otra criatura aliada gana +1 ATQ este turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="topo buscatesoros al entrar, mira las 3 primeras cartas de tu mazo. roba 1 y coloca las demas al fondo. al entrar o transformarse, mira las 3 primeras cartas de tu mazo. roba una y pon el resto al fondo. una vez por copia y combate.">
+  <h2>Topo Buscatesoros</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Al entrar, mira las 3 primeras cartas de tu mazo. Roba 1 y coloca las demás al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">3/1</b></p><p>Al entrar o transformarse, mira las 3 primeras cartas de tu mazo. Roba una y pon el resto al fondo. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="buzo de reliquias al entrar, mira las 3 primeras cartas del mazo enemigo. puedes enviar 1 carta al fondo. al entrar o transformarse, mira las 3 primeras cartas rivales y puedes enviar una al fondo. una vez por copia y combate.">
+  <h2>Buzo de Reliquias</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al entrar, mira las 3 primeras cartas del mazo enemigo. Puedes enviar 1 carta al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/2</b></p><p>Al entrar o transformarse, mira las 3 primeras cartas rivales y puedes enviar una al fondo. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="habilidad" data-texto="ciguena sanadora la primera vez que una criatura propia recupera pv efectivos en tu turno, cura 1 pv al comandante. una vez por jugador y turno. tras la primera curacion efectiva de una criatura propia en tu turno, cura 2 pv al comandante. una vez por jugador y turno.">
+  <h2>Cigüeña Sanadora</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>La primera vez que una criatura propia recupera PV efectivos en tu turno, cura 1 PV al comandante. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>Tras la primera curación efectiva de una criatura propia en tu turno, cura 2 PV al comandante. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="luchadora de los puentes su primer ataque contra una criatura equipada cada turno inflige 1 dano adicional y cura 1 pv a la luchadora si sobrevive. su primer ataque por turno contra una criatura equipada inflige 1 de dano adicional. si sobrevive, se cura 1 pv.">
+  <h2>Luchadora de los Puentes</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Su primer ataque contra una criatura equipada cada turno inflige 1 daño adicional y cura 1 PV a la luchadora si sobrevive.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/3</b></p><p>Su primer ataque por turno contra una criatura equipada inflige 1 de daño adicional. Si sobrevive, se cura 1 PV.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="primaria" data-cambios="atq/pv" data-texto="testigo de la grieta al abrirse la divergencia, cura 2 pv a tu comandante. una vez por combate. al abrirse la divergencia, cura 2 pv a tu comandante. una vez por combate.">
+  <h2>Testigo de la Grieta</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al abrirse La Divergencia, cura 2 PV a tu comandante. Una vez por combate.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">2/4</b></p><p>Al abrirse La Divergencia, cura 2 PV a tu comandante. Una vez por combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="primaria" data-cambios="atq/pv habilidad" data-texto="topografa de lo imposible al entrar, mira las 3 primeras de tu mazo. roba 1 y coloca las demas al fondo. al entrar, mira las 3 primeras cartas de tu mazo. roba una y coloca las demas al fondo.">
+  <h2>Topógrafa de lo Imposible</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al entrar, mira las 3 primeras de tu mazo. Roba 1 y coloca las demás al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">2/4</b></p><p>Al entrar, mira las 3 primeras cartas de tu mazo. Roba una y coloca las demás al fondo.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="vagabundo del desierto mientras haya un campo activo, reduce en 1 el primer dano de hechizo positivo recibido por turno. mientras haya un campo activo, reduce en 1 el primer dano de hechizo recibido cada turno.">
+  <h2>Vagabundo del Desierto</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Mientras haya un campo activo, reduce en 1 el primer daño de hechizo positivo recibido por turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/3</b></p><p>Mientras haya un campo activo, reduce en 1 el primer daño de hechizo recibido cada turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="carnero picacorazas al entrar, devuelve a su propietario un objeto enemigo equipado de coste impreso maximo 1. al entrar o transformarse, devuelve a su propietario un objeto enemigo equipado de coste maximo 2. una vez por copia y combate.">
+  <h2>Carnero Picacorazas</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Al entrar, devuelve a su propietario un objeto enemigo equipado de coste impreso máximo 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">4/4</b></p><p>Al entrar o transformarse, devuelve a su propietario un objeto enemigo equipado de coste máximo 2. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="cazadora de mil oficios con dos objetos de categorias diferentes, recupera 1 pv al inicio de tu turno. al inicio de tu turno, recupera 1 pv. si tiene un objeto equipado, recupera 2 en su lugar.">
+  <h2>Cazadora de Mil Oficios</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Con dos objetos de categorías diferentes, recupera 1 PV al inicio de tu turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">4/4</b></p><p>Al inicio de tu turno, recupera 1 PV. Si tiene un objeto equipado, recupera 2 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="cazadora de mil oficios gana +1 atq mientras tenga dos objetos de categorias diferentes. mientras tenga un objeto equipado, gana +1 atq.">
+  <h2>Cazadora de Mil Oficios</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Gana +1 ATQ mientras tenga dos objetos de categorías diferentes.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Mientras tenga un objeto equipado, gana +1 ATQ.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="guardiana del paso nevado defensor. con armadura del guardian, roba 1 carta al sobrevivir a su primer dano de combate positivo cada turno. defensor. al sobrevivir al primer dano de combate de tu turno, roba 1 carta y descarta 1.">
+  <h2>Guardiana del Paso Nevado</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>2/5</b></p><p>Defensor. Con Armadura del Guardián, roba 1 carta al sobrevivir a su primer daño de combate positivo cada turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">3/5</b></p><p>Defensor. Al sobrevivir al primer daño de combate de tu turno, roba 1 carta y descarta 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="neutral" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="guardiana del paso nevado defensor. con armadura del guardian, tras sobrevivir a dano de combate cura 1 pv al comandante, una vez por turno. defensor. al entrar, cura 2 pv a tu comandante.">
+  <h2>Guardiana del Paso Nevado</h2>
+  <p class="cambio__meta">Neutral · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>2/5</b></p><p>Defensor. Con Armadura del Guardián, tras sobrevivir a daño de combate cura 1 PV al comandante, una vez por turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b>2/5</b></p><p>Defensor. Al entrar, cura 2 PV a tu comandante.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="divergente" data-cambios="atq/pv" data-texto="cangrejo de osario en su primera muerte elegible, adelanta 1 turno otra criatura propia del reciclaje, minimo 1. en su primera muerte elegible, adelanta 1 turno otra criatura propia del reciclaje, minimo 1.">
+  <h2>Cangrejo de Osario</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/3</b></p><p>En su primera muerte elegible, adelanta 1 turno otra criatura propia del reciclaje, mínimo 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">2/2</b></p><p>En su primera muerte elegible, adelanta 1 turno otra criatura propia del reciclaje, mínimo 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="barquera del silencio al gastar almas por primera vez en tu turno, mira las 2 primeras cartas de tu mazo y ordenalas. la primera vez que gastes almas en tu turno, mira las 2 primeras cartas de tu mazo. roba una y pon la otra al fondo. una vez por jugador y turno.">
+  <h2>Barquera del Silencio</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>1/3</b></p><p>Al gastar almas por primera vez en tu turno, mira las 2 primeras cartas de tu mazo y ordénalas.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">2/3</b></p><p>La primera vez que gastes almas en tu turno, mira las 2 primeras cartas de tu mazo. Roba una y pon la otra al fondo. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="vigia oseo defensor puro. no ataca ni contraataca. defensor puro. al morir por primera vez de forma elegible, adelanta 1 turno otra criatura propia del reciclaje, minimo 1.">
+  <h2>Vigía óseo</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>0/5</b></p><p>Defensor puro. No ataca ni contraataca.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>0/5</b></p><p>Defensor puro. Al morir por primera vez de forma elegible, adelanta 1 turno otra criatura propia del reciclaje, mínimo 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="monje del umbral en su primera muerte, roba 1 carta. en su primera muerte elegible genera 1 alma adicional si no fue resucitado ni invocado por descarte de energia.">
+  <h2>Monje del umbral</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>En su primera muerte, roba 1 carta.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>En su primera muerte elegible genera 1 alma adicional si no fue resucitado ni invocado por descarte de energía.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="revenante de ceramica cuando es resucitado, gana +1 atq permanente. no genera almas al morir resucitado. al morir sin haber sido resucitado, vuelve resucitado con 1 pv, agotado, sin entrada ni generacion de almas. una vez por copia y combate.">
+  <h2>Revenante de Cerámica</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/3</b></p><p>Cuando es resucitado, gana +1 ATQ permanente. No genera almas al morir resucitado.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">4/2</b></p><p>Al morir sin haber sido resucitado, vuelve resucitado con 1 PV, agotado, sin entrada ni generación de almas. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="tejedora de recuerdos con amuleto de las almas, al inicio de tu turno adelanta 1 turno una criatura propia del reciclaje, minimo 1. al inicio de tu turno, adelanta 1 turno una criatura de tu reciclaje, minimo 1.">
+  <h2>Tejedora de Recuerdos</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>Con Amuleto de las Almas, al inicio de tu turno adelanta 1 turno una criatura propia del reciclaje, mínimo 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">2/5</b></p><p>Al inicio de tu turno, adelanta 1 turno una criatura de tu reciclaje, mínimo 1.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="tejedora de recuerdos con amuleto de las almas equipado, al inicio del turno cura 1 pv a otra criatura propia resucitada y herida, si existe. al entrar, cura 2 pv a otra criatura aliada. si fue resucitada, cura 3 en su lugar.">
+  <h2>Tejedora de Recuerdos</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>Con Amuleto de las Almas equipado, al inicio del turno cura 1 PV a otra criatura propia resucitada y herida, si existe.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>2/4</b></p><p>Al entrar, cura 2 PV a otra criatura aliada. Si fue resucitada, cura 3 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="muralla de vertebras defensor. la primera muerte elegible de otra criatura propia en tu turno concede escudo a esta, si no tiene. defensor. la primera muerte elegible de otra criatura propia cada turno le concede escudo si no tiene.">
+  <h2>Muralla de Vértebras</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>2/5</b></p><p>Defensor. La primera muerte elegible de otra criatura propia en tu turno concede Escudo a esta, si no tiene.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">3/5</b></p><p>Defensor. La primera muerte elegible de otra criatura propia cada turno le concede Escudo si no tiene.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="ballena del mas alla al entrar, gasta hasta 2 almas y cura 1 pv a tu comandante por cada una. con baculo de las almas, gana +1 atq. al entrar o transformarse, puedes gastar hasta 2 almas. por cada una, cura 2 pv a tu comandante. una vez por copia y combate.">
+  <h2>Ballena del Más Allá</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>4/5</b></p><p>Al entrar, gasta hasta 2 almas y cura 1 PV a tu comandante por cada una. Con Báculo de las Almas, gana +1 ATQ.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">5/4</b></p><p>Al entrar o transformarse, puedes gastar hasta 2 almas. Por cada una, cura 2 PV a tu comandante. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="ballena del mas alla al entrar, gasta hasta 2 almas y gana +1 atq por cada una. con baculo de las almas, al eliminar una criatura atacando cura 1 pv adicional al portador. al entrar, puedes gastar hasta 2 almas. gana +1 atq por cada alma gastada.">
+  <h2>Ballena del Más Allá</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>4/5</b></p><p>Al entrar, gasta hasta 2 almas y gana +1 ATQ por cada una. Con Báculo de las Almas, al eliminar una criatura atacando cura 1 PV adicional al portador.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b>4/5</b></p><p>Al entrar, puedes gastar hasta 2 almas. Gana +1 ATQ por cada alma gastada.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="necro" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="malakar, el insepulto al entrar, gasta 2 almas si puedes y resucita la ultima criatura propia elegible de coste maximo 3. con baculo de las almas, tu primera otra resurreccion del turno roba 1 carta. al entrar o transformarse, puedes gastar 2 almas para resucitar la ultima criatura propia elegible de coste 3 o menos, agotada. una vez por copia y combate entre ambas formas.">
+  <h2>Malakar, el Insepulto</h2>
+  <p class="cambio__meta">Nigromantes · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>6</b> · <b>4/6</b></p><p>Al entrar, gasta 2 almas si puedes y resucita la última criatura propia elegible de coste máximo 3. Con Báculo de las Almas, tu primera otra resurrección del turno roba 1 carta.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>6</b> · <b class="cambio__nuevo">5/6</b></p><p>Al entrar o transformarse, puedes gastar 2 almas para resucitar la última criatura propia elegible de coste 3 o menos, agotada. Una vez por copia y combate entre ambas formas.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="escarabajo de remaches maquina. la primera vez que se equipa en tu turno, obten 1 pieza. una vez por jugador y turno. maquina. la primera vez que la equipes en tu turno, obten 1 pieza. una vez por jugador y turno.">
+  <h2>Escarabajo de Remaches</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>1</b> · <b>1/3</b></p><p>Máquina. La primera vez que se equipa en tu turno, obtén 1 pieza. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>1</b> · <b class="cambio__nuevo">2/2</b></p><p>Máquina. La primera vez que la equipes en tu turno, obtén 1 pieza. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="support" data-cara="primaria" data-cambios="habilidad" data-texto="deposito al inicio de tu turno, genera 1 pieza si tienes menos de 3. al entrar genera 1 pieza. al inicio de tu turno, genera 1 pieza si tienes menos de 3.">
+  <h2>Depósito</h2>
+  <p class="cambio__meta">Orden del Engranaje · Apoyo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Al inicio de tu turno, genera 1 pieza si tienes menos de 3.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>Al entrar genera 1 pieza. Al inicio de tu turno, genera 1 pieza si tienes menos de 3.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="maestra de ensamblaje tu primera modificacion permanente de una maquina equipada en tu turno cuesta 1 pieza menos, minimo 1. la primera mejora permanente que apliques en tu turno a una maquina equipada cuesta 1 pieza menos, minimo 1. repara 1 pv a esa maquina.">
+  <h2>Maestra de Ensamblaje</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Tu primera modificación permanente de una máquina equipada en tu turno cuesta 1 pieza menos, mínimo 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b class="cambio__nuevo">1/4</b></p><p>La primera mejora permanente que apliques en tu turno a una máquina equipada cuesta 1 pieza menos, mínimo 1. Repara 1 PV a esa máquina.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="maestra de ensamblaje al equipar por primera vez una maquina propia con al menos una modificacion en tu turno, genera 1 pieza. una vez por jugador y turno. la primera vez que equipas una maquina aliada en tu turno, genera 1 pieza. una vez por jugador y turno.">
+  <h2>Maestra de Ensamblaje</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>Al equipar por primera vez una máquina propia con al menos una modificación en tu turno, genera 1 pieza. Una vez por jugador y turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b> · <b>2/3</b></p><p>La primera vez que equipas una Máquina aliada en tu turno, genera 1 pieza. Una vez por jugador y turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="spell" data-cara="primaria" data-cambios="habilidad" data-texto="reparacion de emergencia repara 2 pv a una maquina aliada. si repara 2 pv efectivos y esta equipada, genera 1 pieza. si tiene al menos una modificacion permanente, repara otro 1 pv en el mismo efecto. repara 2 pv a una maquina aliada. si esta equipada, repara 3 en su lugar.">
+  <h2>Reparación de Emergencia</h2>
+  <p class="cambio__meta">Orden del Engranaje · Hechizo · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>2</b></p><p>Repara 2 PV a una máquina aliada. Si repara 2 PV efectivos y está equipada, genera 1 pieza. Si tiene al menos una modificación permanente, repara otro 1 PV en el mismo efecto.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>2</b></p><p>Repara 2 PV a una Máquina aliada. Si está equipada, repara 3 en su lugar.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="centinela tripode maquina. con coraza mecanica, la primera vez por turno propio que sobrevive a dano de combate, repara 1 pv. maquina. tras sobrevivir al primer dano de combate de cada turno, recupera 1 pv.">
+  <h2>Centinela Trípode</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Máquina. Con Coraza Mecánica, la primera vez por turno propio que sobrevive a daño de combate, repara 1 PV.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">2/5</b></p><p>Máquina. Tras sobrevivir al primer daño de combate de cada turno, recupera 1 PV.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="centinela tripode maquina. con coraza mecanica equipada, la primera vez en tu turno que una accion le repara al menos 2 pv efectivos, genera 1 pieza. maquina. la primera vez que recupera pv en tu turno, genera 1 pieza.">
+  <h2>Centinela Trípode</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Máquina. Con Coraza Mecánica equipada, la primera vez en tu turno que una acción le repara al menos 2 PV efectivos, genera 1 pieza.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>3/4</b></p><p>Máquina. La primera vez que recupera PV en tu turno, genera 1 pieza.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="grabador de microengranajes al entrar, puedes gastar 1 pieza: mira las 3 primeras cartas de tu mazo y lleva 1 objeto a tu mano; las otras al fondo. al entrar o transformarse, puedes gastar 1 pieza para buscar un objeto entre las 3 primeras cartas de tu mazo. llevalo a la mano y pon el resto al fondo. una vez por copia y combate.">
+  <h2>Grabador de Microengranajes</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al entrar, puedes gastar 1 pieza: mira las 3 primeras cartas de tu mazo y lleva 1 objeto a tu mano; las otras al fondo.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">3/3</b></p><p>Al entrar o transformarse, puedes gastar 1 pieza para buscar un objeto entre las 3 primeras cartas de tu mazo. Llévalo a la mano y pon el resto al fondo. Una vez por copia y combate.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="grabador de microengranajes al entrar, si tienes al menos 2 piezas, puedes gastar 1 para reducir en 1 el coste de tu proximo objeto de este turno, minimo 1. al entrar, tu proximo objeto de este turno cuesta 1 menos, minimo 1. no se acumula con otros descuentos.">
+  <h2>Grabador de Microengranajes</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al entrar, si tienes al menos 2 piezas, puedes gastar 1 para reducir en 1 el coste de tu próximo objeto de este turno, mínimo 1.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al entrar, tu próximo objeto de este turno cuesta 1 menos, mínimo 1. No se acumula con otros descuentos.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="primaria" data-cambios="atq/pv habilidad" data-texto="mecanico de umbrales al entrar, puedes gastar 1 pieza para abrir la divergencia durante 2 turnos. maquina. al entrar, puedes gastar 1 pieza para abrir la divergencia durante 2 turnos.">
+  <h2>Mecánico de Umbrales</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>3</b> · <b>2/3</b></p><p>Al entrar, puedes gastar 1 pieza para abrir La Divergencia durante 2 turnos.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>3</b> · <b class="cambio__nuevo">2/4</b></p><p>Máquina. Al entrar, puedes gastar 1 pieza para abrir La Divergencia durante 2 turnos.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="escorpion demoledor maquina. con martillo de forja, su primera eliminacion atacando en tu turno genera 1 pieza. maquina. la primera vez que elimina a una criatura atacando en tu turno, genera 1 pieza.">
+  <h2>Escorpión Demoledor</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Máquina. Con Martillo de Forja, su primera eliminación atacando en tu turno genera 1 pieza.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b class="cambio__nuevo">5/3</b></p><p>Máquina. La primera vez que elimina a una criatura atacando en tu turno, genera 1 pieza.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="primaria" data-cambios="habilidad" data-texto="escorpion demoledor maquina. con martillo de forja equipado, inflige 1 dano adicional al atacar una criatura equipada. maquina. al atacar a una criatura equipada, inflige 1 de dano adicional.">
+  <h2>Escorpión Demoledor</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma primaria</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Máquina. Con Martillo de Forja equipado, inflige 1 daño adicional al atacar una criatura equipada.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>4</b> · <b>3/4</b></p><p>Máquina. Al atacar a una criatura equipada, inflige 1 de daño adicional.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="tren de guerra modular maquina. con una modificacion permanente y un objeto equipado, reduce en 1 el primer dano de hechizo positivo recibido cada turno. maquina. si tiene una mejora permanente, reduce en 2 el primer dano de hechizo enemigo recibido cada turno.">
+  <h2>Tren de Guerra Modular</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>5</b> · <b>4/6</b></p><p>Máquina. Con una modificación permanente y un objeto equipado, reduce en 1 el primer daño de hechizo positivo recibido cada turno.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>5</b> · <b class="cambio__nuevo">5/5</b></p><p>Máquina. Si tiene una mejora permanente, reduce en 2 el primer daño de hechizo enemigo recibido cada turno.</p></div>
+  </div>
+</li>
+<li class="marco cambio" data-faccion="gear" data-t="unit" data-cara="divergente" data-cambios="atq/pv habilidad" data-texto="titan de la gran forja maquina. al entrar, genera 1 pieza. con dos modificaciones y coraza mecanica, tu primera reparacion efectiva sobre el en tu turno roba 1 carta. maquina. reduce en 1 el primer dano recibido cada turno. con dos modificaciones, la primera reparacion efectiva que reciba en tu turno genera 1 pieza.">
+  <h2>Titán de la Gran Forja</h2>
+  <p class="cambio__meta">Orden del Engranaje · Criatura · Forma divergente</p>
+  <div class="cambio__columnas">
+    <div class="cambio__antes"><p class="cambio__titulo">Antes (0.65)</p><p>Coste <b>7</b> · <b>5/7</b></p><p>Máquina. Al entrar, genera 1 pieza. Con dos modificaciones y Coraza Mecánica, tu primera reparación efectiva sobre él en tu turno roba 1 carta.</p></div>
+    <div class="cambio__despues"><p class="cambio__titulo">Ahora (0.66)</p><p>Coste <b>7</b> · <b class="cambio__nuevo">6/8</b></p><p>Máquina. Reduce en 1 el primer daño recibido cada turno. Con dos modificaciones, la primera reparación efectiva que reciba en tu turno genera 1 pieza.</p></div>
+  </div>
+</li>
+    </ul>
+    <p class="galeria__vacia" data-vacio hidden>No hay ajustes con esos filtros. <button type="button" class="enlace" data-limpiar>Quitar filtros</button></p>
+
+    <div class="marco aviso-galeria">
+      <h2>Y además</h2>
+      <p>En la 0.66, al abrirse La Divergencia las criaturas pierden sus estados y entran con la vida divergente completa; al cerrarse recuperan la vida normal que tenían. La primera vez que un objeto se destruye o su portador muere, vuelve a tu mano.</p>
+      <p><a class="enlace" href="noticias.html#v0-66-0">Todas las novedades de la versión →</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <img src="recursos/marca/logo-280.webp" alt="" width="280" height="103" loading="lazy">
+    <p class="pie__beta">Beta abierta · V<span data-version>0.66.0</span> · puede tener fallos y recibir cambios. Steam: publicación futura, pendiente de aprobación.</p>
+    <nav class="pie__nav" aria-label="Secundaria">
+      <a href="descargar.html">Descarga y soporte</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="parche.html">Parche 0.66</a>
+      <a href="test.html">Test de facción</a>
+      <a href="cartas.html">Galería</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="https://www.twitch.tv/planeta_aceituna" target="_blank" rel="noopener">Twitch ↗</a>
+      <a href="https://www.instagram.com/ordenydesordentcg/" target="_blank" rel="noopener">Instagram ↗</a>
+    </nav>
+    <p class="pie__legal">© 2026 Orden y Desorden. Sin cookies propias ni rastreadores.
+      <button type="button" class="aceituna aceituna--pie" data-aceituna="pie" aria-label="Una aceituna perdida al pie de la página"></button></p>
+  </div>
+</footer>
+<div class="grieta-transicion" data-transicion aria-hidden="true"></div>
+<script src="js/datos.js"></script>
+<script src="js/comun.js" defer></script>
+<script src="js/descarga.js" defer></script>
+<script src="js/parche.js" defer></script>
+</body>
+</html>

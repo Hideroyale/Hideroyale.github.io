@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="es" data-raiz="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Orden y Desorden · Juego de cartas de fantasía · Beta para Windows</title>
+<meta name="description" content="Juego de cartas de fantasía medieval para Windows. Ocho facciones, comandantes y La Divergencia: cartas que cambian de forma en plena partida. Beta abierta.">
+<meta name="theme-color" content="#0b1022">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://hideroyale.github.io/">
+<meta property="og:url" content="https://hideroyale.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orden y Desorden">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Orden y Desorden · Juego de cartas de fantasía · Beta para Windows">
+<meta property="og:description" content="Juego de cartas de fantasía medieval para Windows. Ocho facciones, comandantes y La Divergencia: cartas que cambian de forma en plena partida. Beta abierta.">
+<meta property="og:image" content="https://hideroyale.github.io/recursos/og/principal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orden y Desorden · Juego de cartas de fantasía · Beta para Windows">
+<meta name="twitter:description" content="Juego de cartas de fantasía medieval para Windows. Ocho facciones, comandantes y La Divergencia: cartas que cambian de forma en plena partida. Beta abierta.">
+<meta name="twitter:image" content="https://hideroyale.github.io/recursos/og/principal.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="recursos/marca/icono-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="recursos/marca/icono-192.png">
+<link rel="apple-touch-icon" href="recursos/marca/icono-180.png">
+<link rel="preload" href="recursos/fuentes/titulo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/arranque.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Orden y Desorden","alternateName":"Orden y Desorden TCG","description":"Juego de cartas de fantasía medieval para Windows. Ocho facciones, comandantes y La Divergencia: cartas que cambian de forma en plena partida. Beta abierta.","genre":["Juego de cartas coleccionables","Estrategia","Fantasía"],"gamePlatform":"PC (Windows)","operatingSystem":"Windows 10, Windows 11","applicationCategory":"Game","inLanguage":["es","en","de","it"],"softwareVersion":"0.66.0","url":"https://hideroyale.github.io/","image":"https://hideroyale.github.io/recursos/og/principal.jpg","sameAs":["https://www.twitch.tv/planeta_aceituna","https://www.instagram.com/ordenydesordentcg/"]}</script>
+</head>
+<body class="pagina-inicio">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera" data-cabecera>
+  <a class="cabecera__marca" href="#inicio"><img src="recursos/marca/logo-280.webp" alt="Orden y Desorden, inicio" width="280" height="103"></a>
+  <nav class="cabecera__nav" id="navegacion" aria-label="Principal">
+    <a href="#divergencia">La Divergencia</a>
+    <a href="#facciones">Facciones</a>
+    <a href="cartas.html">Cartas</a>
+    <a href="#sobres">Sobres</a>
+    <a href="#modos">Modos</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="#comunidad">Comunidad</a>
+    <a href="test.html">Test</a>
+    <a class="cabecera__nav-descarga" href="descargar.html">Descargar la beta</a>
+  </nav>
+  <div class="cabecera__acciones">
+    <button type="button" class="icono" data-panel-sonido aria-expanded="false" aria-controls="panel-sonido" aria-label="Sonido"><span class="icono__sonido" aria-hidden="true"></span></button>
+    <a class="boton boton--oro boton--mini" href="descargar.html">Descargar</a>
+    <button type="button" class="icono cabecera__menu" data-menu aria-expanded="false" aria-controls="navegacion" aria-label="Menú"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="panel-sonido" id="panel-sonido" hidden>
+    <label class="interruptor-fila"><input type="checkbox" data-efectos> Efectos de sonido</label>
+    <label class="interruptor-fila"><input type="checkbox" data-musica> Música del juego</label>
+    <p>Desactivados de inicio.</p>
+  </div>
+</header>
+<main id="contenido">
+<section class="portada" id="inicio" aria-labelledby="lema">
+  <div class="portada__arte">
+    <div class="portada__capa portada__capa--orden" data-profundidad="0.016">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="recursos/escenas/orden-movil.webp">
+        <img src="recursos/escenas/orden.webp" srcset="recursos/escenas/orden-1100.webp 1100w, recursos/escenas/orden.webp 1920w" sizes="100vw" alt="Personajes de las facciones de Orden y Desorden a bordo de un barco volador al atardecer" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="portada__capa portada__capa--desorden" data-profundidad="0.016" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" data-srcset="recursos/escenas/desorden-movil.webp">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="recursos/escenas/desorden.webp" data-srcset="recursos/escenas/desorden-1100.webp 1100w, recursos/escenas/desorden.webp 1920w" sizes="100vw" alt="">
+      </picture>
+    </div>
+    <canvas class="portada__particulas" data-particulas aria-hidden="true"></canvas>
+    <button type="button" class="aceituna aceituna--portada" data-aceituna="portada" aria-label="Algo verde brilla en la cubierta del barco"></button>
+  </div>
+  <div class="portada__contenido">
+    <div class="portada__arriba">
+      <img class="portada__logo" src="recursos/marca/logo.webp" srcset="recursos/marca/logo-560.webp 560w, recursos/marca/logo.webp 1100w" sizes="(max-width: 700px) 86vw, 520px" width="1100" height="403" alt="Orden y Desorden">
+      <p class="insignia"><span class="insignia__punto" aria-hidden="true"></span><span>Beta abierta · V<span data-version>0.66.0</span> · Windows<span class="insignia__extra"> 10 y 11</span></span></p>
+    </div>
+    <div class="portada__abajo">
+      <h1 class="portada__lema" id="lema"><span class="solo-lector">Orden y Desorden, juego de cartas de fantasía medieval. </span>Ordena tu baraja. <span class="portada__desata">Desata el desorden.</span></h1>
+      <p class="portada__sub">El juego de cartas de fantasía donde, en plena partida, se abre <strong>La Divergencia</strong> y tus criaturas cambian de arte, de marco y de poder.</p>
+      <div class="portada__botones">
+        <a class="boton boton--oro boton--grande" href="https://github.com/Hideroyale/Orden-y-Desorden/releases/download/v0.66.0/OYD_Launcher_R6_V066.zip" data-descarga><span class="boton__icono" aria-hidden="true"></span><span class="boton__texto">Descargar la beta<small>para Windows 10 y 11</small></span></a>
+        <button type="button" class="boton boton--cristal" data-abrir="dlg-trailer"><span aria-hidden="true">▶</span> Ver el tráiler</button>
+      </div>
+      <p class="portada__nota">Instalador de <span data-peso>21,7 MB</span> · descarga el juego completo (≈ 1,7 GB) · se actualiza solo</p>
+      <button type="button" class="sello-grieta" data-grieta aria-pressed="false">
+        <span class="sello-grieta__gema" aria-hidden="true"></span>
+        <span data-grieta-texto>Abrir la Divergencia</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--oscura" id="novedades" aria-labelledby="t-novedades">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">Actualización V0.66</p>
+      <h2 id="t-novedades">El Gran Salón de Velaria abre sus puertas</h2>
+      <p class="entradilla">Un salón en 3D desde el que entras a cada modo, diez campañas nuevas, Senderos con niveles, sobres nuevos, mercado negro semanal y 124 ajustes de equilibrio. Con música original y tus datos intactos.</p>
+    </header>
+    <figure class="novedades__salon aparece">
+      <img src="recursos/capturas/salon_66.webp" srcset="recursos/capturas/salon_66-640.webp 640w, recursos/capturas/salon_66.webp 1280w" sizes="(max-width: 1220px) 100vw, 1180px" width="1280" height="720" alt="El Gran Salón de Velaria: el vestíbulo en 3D desde el que se entra a cada modo de juego" loading="lazy">
+      <figcaption>Captura del juego: el Gran Salón de Velaria, el nuevo menú principal en 3D.</figcaption>
+    </figure>
+    <ul class="novedades__lista">
+      <li class="marco novedad aparece">
+  <img src="recursos/capturas/cronicas_66-640.webp" alt="Pantalla de las Crónicas de Velaria con sus campañas" width="640" height="360" loading="lazy">
+  <h3>Crónicas de Velaria</h3>
+  <p>Diez campañas y 50 capítulos con decisiones, contratos y deudas de honor. La primera vez que terminas una, ganas 100 de oro y un sobre.</p>
+</li>
+<li class="marco novedad aparece">
+  <img src="recursos/capturas/senderos_66-640.webp" alt="Una expedición de Senderos del Destino con sus caminos" width="640" height="360" loading="lazy">
+  <h3>Senderos con cinco niveles</h3>
+  <p>Dificultad de verdad, cinco reliquias para elegir al empezar, encuentros en el camino y mercenarios temporales. Tus expediciones guardadas se conservan.</p>
+</li>
+<li class="marco novedad aparece">
+  <img src="recursos/capturas/divergencia_66-640.webp" alt="Mesa del juego con La Divergencia abierta" width="640" height="360" loading="lazy">
+  <h3>La Divergencia, más clara</h3>
+  <p>Al abrirse, las criaturas pierden sus estados y entran con toda la vida de su otra forma. Los objetos vuelven a tu mano la primera vez que caen.</p>
+</li>
+<li class="marco novedad aparece">
+  <img src="recursos/capturas/mercado_negro_66-640.webp" alt="Las ocho ofertas semanales del mercado negro" width="640" height="360" loading="lazy">
+  <h3>Mercado negro</h3>
+  <p>Ocho ofertas, dos por rareza, y un canje a la semana con las copias que te sobran. Tú eliges cuáles entregas.</p>
+</li>
+<li class="marco novedad aparece">
+  <img src="recursos/capturas/pase_66-640.webp" alt="El pase de batalla con sus niveles y recompensas" width="640" height="360" loading="lazy">
+  <h3>Pase hasta el nivel 31</h3>
+  <p>Treinta y un niveles de recompensas con sobres nuevos, oro y aspectos. Lo que ya habías ganado sigue siendo tuyo.</p>
+</li>
+<li class="marco novedad aparece">
+  <img src="recursos/capturas/aventuras_66-640.webp" alt="La colección de cartas de Aventuras" width="640" height="360" loading="lazy">
+  <h3>Cuacnáticos y Cataclismo</h3>
+  <p>Sus cartas ya se coleccionan: salen en el Sobre Especial y no entran en barajas. Y el Cataclismo de las aventuras, por fin equilibrado.</p>
+</li>
+    </ul>
+    <p class="centrado aparece"><a class="boton boton--oro" href="parche.html">Ver los 124 ajustes de equilibrio</a></p>
+  </div>
+</section>
+
+<section class="seccion" id="descubre" aria-labelledby="t-descubre">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">Para quien no ha jugado nunca</p>
+      <h2 id="t-descubre">Se aprende en un minuto</h2>
+    </header>
+    <ol class="pasos">
+      <li class="marco aparece">
+        <img src="recursos/iconos/energia.webp" alt="" width="64" height="112" loading="lazy">
+        <h3>Reúne energía</h3>
+        <p>Cada turno juegas una carta de energía. ¿No la necesitas? Descártala y roba una criatura. <strong>Menos manos muertas, más decisiones.</strong></p>
+      </li>
+      <li class="marco aparece">
+        <img src="recursos/iconos/escudo.webp" alt="" width="88" height="112" loading="lazy">
+        <h3>Despliega tu bando</h3>
+        <p>Criaturas, hechizos y apoyos en una mesa de seis huecos. Los defensores hay que derribarlos antes de llegar más lejos.</p>
+      </li>
+      <li class="marco aparece">
+        <img src="recursos/iconos/vida.webp" alt="" width="112" height="108" loading="lazy">
+        <h3>Vence al comandante</h3>
+        <p>Cada comandante empieza con 60 puntos de vida y un poder que solo usa una vez por partida. Elige bien el momento.</p>
+      </li>
+    </ol>
+    <ul class="ventajas">
+      <li class="aparece"><strong>8</strong><span>facciones que juegan distinto</span></li>
+      <li class="aparece"><strong>23</strong><span>comandantes con poder propio</span></li>
+      <li class="aparece"><strong>110</strong><span>cartas con una segunda forma</span></li>
+      <li class="aparece"><strong>50</strong><span>capítulos nuevos de Crónicas, además de la historia, los Senderos y los duelos</span></li>
+    </ul>
+    <p class="nota-centrada aparece">Las criaturas, hechizos y apoyos que caen vuelven al fondo del mazo tres turnos después: <em>ninguna baraja se queda sin historia que contar.</em></p>
+  </div>
+</section>
+
+<section class="seccion seccion--grieta" id="divergencia" aria-labelledby="t-divergencia">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">La seña de identidad del juego</p>
+      <h2 id="t-divergencia">La Divergencia</h2>
+      <p class="entradilla">Algunas cartas abren una grieta durante uno a tres turnos. Mientras está abierta, <strong>110 cartas muestran su otra forma</strong>: nuevo arte, nuevo marco y nueva habilidad, con la misma identidad, el mismo daño, los mismos estados y su equipo. Otras cartas la cierran… o la mantienen abierta.</p>
+    </header>
+
+    <div class="caraacara aparece" data-caraacara>
+      <div class="caraacara__colosos" role="group" aria-label="Elige un coloso">
+        <button type="button" data-coloso="syn_b10" data-faccion="blue" aria-pressed="true" title="Aldren, Coloso del Lago"><img src="recursos/comandantes/blue.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Aldren, Coloso del Lago, Lago Azul</span></button>
+<button type="button" data-coloso="syn_s10" data-faccion="shadow" aria-pressed="false" title="Vesper, Marea de Dientes"><img src="recursos/comandantes/shadow.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Vesper, Marea de Dientes, Mando Sombra</span></button>
+<button type="button" data-coloso="syn_h10" data-faccion="hunger" aria-pressed="false" title="Grom, Jabalí de la Montaña"><img src="recursos/comandantes/hunger.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Grom, Jabalí de la Montaña, Guardia del Hambre</span></button>
+<button type="button" data-coloso="syn_n10" data-faccion="necro" aria-pressed="false" title="Malakar, el Insepulto"><img src="recursos/comandantes/necro.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Malakar, el Insepulto, Nigromantes</span></button>
+<button type="button" data-coloso="syn_t10" data-faccion="time" aria-pressed="false" title="Aeternus, la Hora Viviente"><img src="recursos/comandantes/time.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Aeternus, la Hora Viviente, Cronistas del Tiempo</span></button>
+<button type="button" data-coloso="syn_a10" data-faccion="chance" aria-pressed="false" title="Coloso de la Mala Fortuna"><img src="recursos/comandantes/chance.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Coloso de la Mala Fortuna, Gremio del Azar</span></button>
+<button type="button" data-coloso="syn_g10" data-faccion="gear" aria-pressed="false" title="Titán de la Gran Forja"><img src="recursos/comandantes/gear.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Titán de la Gran Forja, Orden del Engranaje</span></button>
+<button type="button" data-coloso="syn_v10" data-faccion="sky" aria-pressed="false" title="Aerion, Azote de los Cielos"><img src="recursos/comandantes/sky.webp" alt="" width="64" height="64" loading="lazy"><span class="solo-lector">Aerion, Azote de los Cielos, Corsarios del Cielo</span></button>
+      </div>
+      <div class="caraacara__escena">
+        <div class="carta3d carta3d--grande" data-carta3d data-inclina>
+          <div class="carta3d__interior">
+            <div class="carta3d__cara carta3d__cara--orden" data-cara-orden><img src="recursos/cartas/syn_b10.webp" srcset="recursos/cartas/syn_b10.webp 360w, recursos/cartas/g/syn_b10.webp 720w" sizes="(max-width: 700px) 70vw, 380px" width="360" height="495" alt="Aldren, Coloso del Lago: Criatura legendaria de Lago Azul, coste 6, ataque 4, vida 7. Defensor. Al entrar, cura 1 PV a tu comandante por cada otro defensor propio, máximo 3. Con Armadura del Guardián, obtiene Represalia." loading="lazy" decoding="async"></div>
+            <div class="carta3d__cara carta3d__cara--div" data-cara-div><img src="recursos/cartas/syn_b10_div.webp" srcset="recursos/cartas/syn_b10_div.webp 360w, recursos/cartas/g/syn_b10_div.webp 720w" sizes="(max-width: 700px) 70vw, 380px" width="360" height="495" alt="Forma divergente de Aldren, Coloso del Lago: Defensor. Al entrar en Divergencia o transformarse, concede Escudo a otro defensor propio sin Escudo. Una vez por copia y combate." loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+        <button type="button" class="boton boton--grieta" data-voltear aria-pressed="false">Abrir la grieta</button>
+      </div>
+      <div class="caraacara__textos" aria-live="polite">
+        <h3 data-coloso-nombre>Aldren, Coloso del Lago</h3>
+        <div class="forma forma--orden"><p class="forma__titulo">En el Orden</p><p data-coloso-orden>Defensor. Al entrar, cura 1 PV a tu comandante por cada otro defensor propio, máximo 3. Con Armadura del Guardián, obtiene Represalia.</p></div>
+        <div class="forma forma--div"><p class="forma__titulo">En La Divergencia</p><p data-coloso-div>Defensor. Al entrar en Divergencia o transformarse, concede Escudo a otro defensor propio sin Escudo. Una vez por copia y combate.</p></div>
+        <button type="button" class="aceituna aceituna--grieta" data-aceituna="grieta" aria-label="Una aceituna atrapada en la grieta"></button>
+      </div>
+    </div>
+
+    <figure class="comparador aparece" data-comparador>
+      <div class="comparador__marco">
+        <img class="comparador__base" src="recursos/capturas/syn_normal-640.webp" srcset="recursos/capturas/syn_normal-640.webp 640w, recursos/capturas/syn_normal.webp 1280w" sizes="(max-width: 1200px) 100vw, 1100px" width="1280" height="720" alt="Mesa del juego con las cartas en su forma normal" loading="lazy">
+        <img class="comparador__encima" src="recursos/capturas/syn_divergencia-640.webp" srcset="recursos/capturas/syn_divergencia-640.webp 640w, recursos/capturas/syn_divergencia.webp 1280w" sizes="(max-width: 1200px) 100vw, 1100px" width="1280" height="720" alt="La misma mesa con La Divergencia abierta: las cartas de la mano y de la mesa muestran su otra forma" loading="lazy">
+        <span class="comparador__etiqueta comparador__etiqueta--i">La Divergencia</span>
+        <span class="comparador__etiqueta comparador__etiqueta--d">Orden</span>
+        <span class="comparador__linea" aria-hidden="true"></span>
+        <input class="comparador__control" type="range" min="0" max="100" value="55" aria-label="Comparar la mesa normal y con La Divergencia abierta">
+      </div>
+      <figcaption>La misma mesa, antes y durante. Capturas reales de una partida de entrenamiento: desliza para abrir la grieta.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion" id="facciones" aria-labelledby="t-facciones">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">Ocho juramentos</p>
+      <h2 id="t-facciones">Elige tu bando</h2>
+      <p class="entradilla">Cada facción tiene su recurso, sus trucos y sus comandantes. ¿No sabes cuál es la tuya? <a href="test.html">Haz el test y compártelo</a>.</p>
+    </header>
+  </div>
+  <div class="facciones aparece" data-facciones>
+    <div class="facciones__pestanas" role="tablist" aria-label="Facciones">
+      <button type="button" role="tab" id="tab-blue" aria-controls="panel-blue" aria-selected="true" tabindex="0" data-faccion="blue"><img src="recursos/comandantes/blue.webp" alt="" width="56" height="56" loading="lazy"><span>Lago Azul</span></button>
+<button type="button" role="tab" id="tab-shadow" aria-controls="panel-shadow" aria-selected="false" tabindex="-1" data-faccion="shadow"><img src="recursos/comandantes/shadow.webp" alt="" width="56" height="56" loading="lazy"><span>Mando Sombra</span></button>
+<button type="button" role="tab" id="tab-hunger" aria-controls="panel-hunger" aria-selected="false" tabindex="-1" data-faccion="hunger"><img src="recursos/comandantes/hunger.webp" alt="" width="56" height="56" loading="lazy"><span>Guardia del Hambre</span></button>
+<button type="button" role="tab" id="tab-necro" aria-controls="panel-necro" aria-selected="false" tabindex="-1" data-faccion="necro"><img src="recursos/comandantes/necro.webp" alt="" width="56" height="56" loading="lazy"><span>Nigromantes</span></button>
+<button type="button" role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1" data-faccion="time"><img src="recursos/comandantes/time.webp" alt="" width="56" height="56" loading="lazy"><span>Cronistas del Tiempo</span></button>
+<button type="button" role="tab" id="tab-chance" aria-controls="panel-chance" aria-selected="false" tabindex="-1" data-faccion="chance"><img src="recursos/comandantes/chance.webp" alt="" width="56" height="56" loading="lazy"><span>Gremio del Azar</span></button>
+<button type="button" role="tab" id="tab-gear" aria-controls="panel-gear" aria-selected="false" tabindex="-1" data-faccion="gear"><img src="recursos/comandantes/gear.webp" alt="" width="56" height="56" loading="lazy"><span>Orden del Engranaje</span></button>
+<button type="button" role="tab" id="tab-sky" aria-controls="panel-sky" aria-selected="false" tabindex="-1" data-faccion="sky"><img src="recursos/comandantes/sky.webp" alt="" width="56" height="56" loading="lazy"><span>Corsarios del Cielo</span></button>
+    </div>
+    <article class="faccion" role="tabpanel" id="panel-blue" aria-labelledby="tab-blue" data-faccion="blue">
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/blue-640.webp" srcset="recursos/arenas/blue-640.webp 640w, recursos/arenas/blue.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/blue.webp" width="300" height="375" alt="Representante de Lago Azul junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/blue-d.webp" width="370" height="462" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Defensivo · Recurso: Escudos y curación</p>
+      <h3>Lago Azul</h3>
+      <p class="faccion__lema">«Aguantar también es ganar.»</p>
+      <p>Defensores, escudos y curación. Levantas una muralla junto al agua y devuelves cada golpe cuando el rival se queda sin ideas.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> te gusta resistir, proteger a los tuyos y ganar por paciencia.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="blue" aria-pressed="true"><img src="recursos/comandantes/blue.webp" alt="" width="84" height="84" loading="lazy"><span>Luis Aceituna</span></button></li><li><button type="button" data-comandante="nicolas" aria-pressed="false"><img src="recursos/comandantes/nicolas.webp" alt="" width="84" height="84" loading="lazy"><span>Nicolás</span></button></li><li><button type="button" data-comandante="rocio" aria-pressed="false"><img src="recursos/comandantes/rocio.webp" alt="" width="84" height="84" loading="lazy"><span>Rocío</span></button></li></ul>
+      <p class="poder" data-poder="blue"><strong>Luis Aceituna · Juramento del Lago</strong><br>Cura 10 PV a tu comandante y 2 PV a cada criatura aliada.</p><p class="poder" data-poder="nicolas" hidden><strong>Nicolás · Formación inexpugnable</strong><br>Cura 2 PV a tus criaturas. Cada una recibe un escudo que absorbe 2 de daño.</p><p class="poder" data-poder="rocio" hidden><strong>Rocío · Llamada a las armas</strong><br>Hasta dos criaturas propias ganan +2 ATQ e ignoran Provocar contra criaturas hasta fin de turno.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_b10" aria-label="Examinar Aldren, Coloso del Lago"><img src="recursos/cartas/syn_b10.webp" srcset="recursos/cartas/syn_b10.webp 360w, recursos/cartas/g/syn_b10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="b6" aria-label="Examinar Luis Aceituna"><img src="recursos/cartas/b6.webp" srcset="recursos/cartas/b6.webp 360w, recursos/cartas/g/b6.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_b06" aria-label="Examinar Grifo de la Aurora"><img src="recursos/cartas/syn_b06.webp" srcset="recursos/cartas/syn_b06.webp 360w, recursos/cartas/g/syn_b06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=blue">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+<article class="faccion" role="tabpanel" id="panel-shadow" aria-labelledby="tab-shadow" data-faccion="shadow" data-oculta>
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/shadow-640.webp" srcset="recursos/arenas/shadow-640.webp 640w, recursos/arenas/shadow.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/shadow.webp" width="360" height="450" alt="Representante de Mando Sombra junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/shadow-d.webp" width="360" height="450" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Enjambre · Recurso: Alimañas y sacrificio</p>
+      <h3>Mando Sombra</h3>
+      <p class="faccion__lema">«Un hueco vacío es una invitación.»</p>
+      <p>Alimañas que llenan la mesa, sacrificios calculados y trucos desde los túneles. Lo que pierdes hoy te paga mañana.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> prefieres muchas piezas pequeñas, intercambios sucios y sorpresas.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="shadow" aria-pressed="true"><img src="recursos/comandantes/shadow.webp" alt="" width="84" height="84" loading="lazy"><span>Giovanni</span></button></li><li><button type="button" data-comandante="saboteador" aria-pressed="false"><img src="recursos/comandantes/saboteador.webp" alt="" width="84" height="84" loading="lazy"><span>Saboteador</span></button></li><li><button type="button" data-comandante="invocadora" aria-pressed="false"><img src="recursos/comandantes/invocadora.webp" alt="" width="84" height="84" loading="lazy"><span>Invocadora</span></button></li></ul>
+      <p class="poder" data-poder="shadow"><strong>Giovanni · Marea de sombras</strong><br>Invoca hasta tres Alimañas 1/1 si hay espacio en tu tablero.</p><p class="poder" data-poder="saboteador" hidden><strong>Saboteador · Infiltración</strong><br>Una criatura enemiga pierde sus pasivas hasta tu próximo turno y recibe 3 de daño.</p><p class="poder" data-poder="invocadora" hidden><strong>Invocadora · Conjuro prohibido</strong><br>Tu próximo hechizo cuesta 2 menos, mínimo 1.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_s10" aria-label="Examinar Vesper, Marea de Dientes"><img src="recursos/cartas/syn_s10.webp" srcset="recursos/cartas/syn_s10.webp 360w, recursos/cartas/g/syn_s10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="s5" aria-label="Examinar Giovanni"><img src="recursos/cartas/s5.webp" srcset="recursos/cartas/s5.webp 360w, recursos/cartas/g/s5.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_s06" aria-label="Examinar Matriarca de la Madriguera"><img src="recursos/cartas/syn_s06.webp" srcset="recursos/cartas/syn_s06.webp 360w, recursos/cartas/g/syn_s06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=shadow">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+<article class="faccion" role="tabpanel" id="panel-hunger" aria-labelledby="tab-hunger" data-faccion="hunger" data-oculta>
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/hunger-640.webp" srcset="recursos/arenas/hunger-640.webp 640w, recursos/arenas/hunger.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/hunger.webp" width="420" height="525" alt="Representante de Guardia del Hambre junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/hunger-d.webp" width="370" height="462" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Agresivo · Recurso: Carne</p>
+      <h3>Guardia del Hambre</h3>
+      <p class="faccion__lema">«La manada no espera.»</p>
+      <p>Cazadores y bestias que consumen carne. Alimentas a la manada, la haces crecer y atacas antes de que el rival respire.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> quieres presionar desde el primer turno y ver crecer a tus criaturas.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="festin" aria-pressed="true"><img src="recursos/comandantes/festin.webp" alt="" width="84" height="84" loading="lazy"><span>Guardián del Festín</span></button></li><li><button type="button" data-comandante="zabeth" aria-pressed="false"><img src="recursos/comandantes/zabeth.webp" alt="" width="84" height="84" loading="lazy"><span>Domador Zabeth</span></button></li><li><button type="button" data-comandante="hunger" aria-pressed="false"><img src="recursos/comandantes/hunger.webp" alt="" width="84" height="84" loading="lazy"><span>B42</span></button></li></ul>
+      <p class="poder" data-poder="festin"><strong>Guardián del Festín · Banquete de guerra</strong><br>Sacrifica una criatura propia. Las restantes recuperan 3 PV y ganan +1 ATQ permanente.</p><p class="poder" data-poder="zabeth" hidden><strong>Domador Zabeth · Instinto salvaje</strong><br>Una criatura agotada puede atacar otra criatura una vez más, con la mitad de daño redondeada hacia arriba.</p><p class="poder" data-poder="hunger" hidden><strong>B42 · Festín de la manada</strong><br>Obtén 4 de carne y otorga +1 ATQ/+1 DEF a tus criaturas no defensoras puras.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_h10" aria-label="Examinar Grom, Jabalí de la Montaña"><img src="recursos/cartas/syn_h10.webp" srcset="recursos/cartas/syn_h10.webp 360w, recursos/cartas/g/syn_h10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="h6" aria-label="Examinar Bestia del Hambre"><img src="recursos/cartas/h6.webp" srcset="recursos/cartas/h6.webp 360w, recursos/cartas/g/h6.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_h06" aria-label="Examinar Matrona de Hongos"><img src="recursos/cartas/syn_h06.webp" srcset="recursos/cartas/syn_h06.webp 360w, recursos/cartas/g/syn_h06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=hunger">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+<article class="faccion" role="tabpanel" id="panel-necro" aria-labelledby="tab-necro" data-faccion="necro" data-oculta>
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/necro-640.webp" srcset="recursos/arenas/necro-640.webp 640w, recursos/arenas/necro.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/necro.webp" width="320" height="400" alt="Representante de Nigromantes junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/necro-d.webp" width="340" height="425" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Resurrección · Recurso: Almas</p>
+      <h3>Nigromantes</h3>
+      <p class="faccion__lema">«Nadie se ha ido del todo.»</p>
+      <p>Reúnes almas y traes de vuelta a los caídos. Cuanto más larga es la partida, más pesado es tu ejército.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> disfrutas cuando una derrota se convierte en una segunda oportunidad.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="necro" aria-pressed="true"><img src="recursos/comandantes/necro.webp" alt="" width="84" height="84" loading="lazy"><span>Arconte Vhal</span></button></li><li><button type="button" data-comandante="boticario" aria-pressed="false"><img src="recursos/comandantes/boticario.webp" alt="" width="84" height="84" loading="lazy"><span>Boticario</span></button></li><li><button type="button" data-comandante="morvyn" aria-pressed="false"><img src="recursos/comandantes/morvyn.webp" alt="" width="84" height="84" loading="lazy"><span>Lich Morvyn</span></button></li></ul>
+      <p class="poder" data-poder="necro"><strong>Arconte Vhal · Despertar de la cripta</strong><br>Obtén 2 almas y resucita hasta dos criaturas no legendarias de coste 4 o inferior.</p><p class="poder" data-poder="boticario" hidden><strong>Boticario · Resurrección profana</strong><br>Resucita una criatura propia en reciclaje de coste 3 o menos, con 1 PV, agotada y sin efecto de entrada.</p><p class="poder" data-poder="morvyn" hidden><strong>Lich Morvyn · Tributo de las almas</strong><br>Adelanta dos turnos el reciclaje de tus criaturas caídas y cura 2 PV de comandante por cada una, máximo 10.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_n10" aria-label="Examinar Malakar, el Insepulto"><img src="recursos/cartas/syn_n10.webp" srcset="recursos/cartas/syn_n10.webp 360w, recursos/cartas/g/syn_n10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="n7" aria-label="Examinar Arconte Vhal"><img src="recursos/cartas/n7.webp" srcset="recursos/cartas/n7.webp 360w, recursos/cartas/g/n7.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_n06" aria-label="Examinar Ballena del Más Allá"><img src="recursos/cartas/syn_n06.webp" srcset="recursos/cartas/syn_n06.webp 360w, recursos/cartas/g/syn_n06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=necro">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+<article class="faccion" role="tabpanel" id="panel-time" aria-labelledby="tab-time" data-faccion="time" data-oculta>
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/time-640.webp" srcset="recursos/arenas/time-640.webp 640w, recursos/arenas/time.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/time.webp" width="400" height="500" alt="Representante de Cronistas del Tiempo junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/time-d.webp" width="390" height="487" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Planificación · Recurso: Cronología y profecías</p>
+      <h3>Cronistas del Tiempo</h3>
+      <p class="faccion__lema">«Ya estaba escrito.»</p>
+      <p>Programas profecías en tu cronología, adelantas el reciclaje y juegas dos turnos por delante de todos los demás.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> piensas en el turno de dentro de dos turnos antes que en este.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="time" aria-pressed="true"><img src="recursos/comandantes/time.webp" alt="" width="84" height="84" loading="lazy"><span>Arístides</span></button></li><li><button type="button" data-comandante="lyra" aria-pressed="false"><img src="recursos/comandantes/lyra.webp" alt="" width="84" height="84" loading="lazy"><span>Lyra</span></button></li><li><button type="button" data-comandante="oraculo" aria-pressed="false"><img src="recursos/comandantes/oraculo.webp" alt="" width="84" height="84" loading="lazy"><span>Oráculo</span></button></li></ul>
+      <p class="poder" data-poder="time"><strong>Arístides · Ruptura temporal</strong><br>Adelanta dos turnos tus profecías y roba dos cartas.</p><p class="poder" data-poder="lyra" hidden><strong>Lyra · Reescribir la historia</strong><br>Devuelve una criatura propia a la mano y recupera su coste base en energía sin superar tu reserva.</p><p class="poder" data-poder="oraculo" hidden><strong>Oráculo · Visión del futuro</strong><br>Mira las cinco cartas superiores: añade dos a la mano y ordena las otras tres.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_t10" aria-label="Examinar Aeternus, la Hora Viviente"><img src="recursos/cartas/syn_t10.webp" srcset="recursos/cartas/syn_t10.webp 360w, recursos/cartas/g/syn_t10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="ct1" aria-label="Examinar Arístides"><img src="recursos/cartas/ct1.webp" srcset="recursos/cartas/ct1.webp 360w, recursos/cartas/g/ct1.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_t06" aria-label="Examinar Portador del Reloj"><img src="recursos/cartas/syn_t06.webp" srcset="recursos/cartas/syn_t06.webp 360w, recursos/cartas/g/syn_t06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=time">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+<article class="faccion" role="tabpanel" id="panel-chance" aria-labelledby="tab-chance" data-faccion="chance" data-oculta>
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/chance-640.webp" srcset="recursos/arenas/chance-640.webp 640w, recursos/arenas/chance.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/chance.webp" width="340" height="425" alt="Representante de Gremio del Azar junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/chance-d.webp" width="310" height="387" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Riesgo · Recurso: Dados</p>
+      <h3>Gremio del Azar</h3>
+      <p class="faccion__lema">«La suerte se entrena.»</p>
+      <p>Dados, apuestas y segundas oportunidades. Cuando la tirada sale, la mesa da la vuelta; cuando no, siempre queda un plan B.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> te encanta apostar y gritar cuando sale un seis.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="chance" aria-pressed="true"><img src="recursos/comandantes/chance.webp" alt="" width="84" height="84" loading="lazy"><span>Dama Fortuna</span></button></li><li><button type="button" data-comandante="bella" aria-pressed="false"><img src="recursos/comandantes/bella.webp" alt="" width="84" height="84" loading="lazy"><span>Bella Falsa</span></button></li><li><button type="button" data-comandante="mascara" aria-pressed="false"><img src="recursos/comandantes/mascara.webp" alt="" width="84" height="84" loading="lazy"><span>Máscara Roja</span></button></li></ul>
+      <p class="poder" data-poder="chance"><strong>Dama Fortuna · La gran apuesta</strong><br>Roba una carta. Dado 4+: +2 energía disponible este turno; si falla, cura 4 PV.</p><p class="poder" data-poder="bella" hidden><strong>Bella Falsa · Doble identidad</strong><br>Una criatura propia copia el ATQ de otra hasta fin de turno; como máximo +3 ATQ.</p><p class="poder" data-poder="mascara" hidden><strong>Máscara Roja · La gran apuesta</strong><br>50 %: 8 de daño a una criatura enemiga. 50 %: 4 de daño y robas una carta.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_a10" aria-label="Examinar Coloso de la Mala Fortuna"><img src="recursos/cartas/syn_a10.webp" srcset="recursos/cartas/syn_a10.webp 360w, recursos/cartas/g/syn_a10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="ga1" aria-label="Examinar Dama Fortuna"><img src="recursos/cartas/ga1.webp" srcset="recursos/cartas/ga1.webp 360w, recursos/cartas/g/ga1.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_a06" aria-label="Examinar Saboteador de Atracciones"><img src="recursos/cartas/syn_a06.webp" srcset="recursos/cartas/syn_a06.webp 360w, recursos/cartas/g/syn_a06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=chance">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+<article class="faccion" role="tabpanel" id="panel-gear" aria-labelledby="tab-gear" data-faccion="gear" data-oculta>
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/gear-640.webp" srcset="recursos/arenas/gear-640.webp 640w, recursos/arenas/gear.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/gear.webp" width="390" height="487" alt="Representante de Orden del Engranaje junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/gear-d.webp" width="350" height="437" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Construcción · Recurso: Piezas</p>
+      <h3>Orden del Engranaje</h3>
+      <p class="faccion__lema">«Todo se puede mejorar.»</p>
+      <p>Acumulas piezas y modificas tus máquinas. Empiezas despacio y terminas con un tren de guerra en la mesa.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> te gusta montar un motor y ver cómo arranca.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="gear" aria-pressed="true"><img src="recursos/comandantes/gear.webp" alt="" width="84" height="84" loading="lazy"><span>Ada Voltar</span></button></li><li><button type="button" data-comandante="hierro" aria-pressed="false"><img src="recursos/comandantes/hierro.webp" alt="" width="84" height="84" loading="lazy"><span>Hierro Nueve</span></button></li></ul>
+      <p class="poder" data-poder="gear"><strong>Ada Voltar · Sobrecarga de Ferrun</strong><br>Obtén 4 piezas y mejora hasta dos máquinas elegibles con +1 ATQ/+2 DEF.</p><p class="poder" data-poder="hierro" hidden><strong>Hierro Nueve · Blindaje industrial</strong><br>Cada criatura propia absorbe los próximos 3 puntos de daño.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_g10" aria-label="Examinar Titán de la Gran Forja"><img src="recursos/cartas/syn_g10.webp" srcset="recursos/cartas/syn_g10.webp 360w, recursos/cartas/g/syn_g10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="en1" aria-label="Examinar Maese Ferrun"><img src="recursos/cartas/en1.webp" srcset="recursos/cartas/en1.webp 360w, recursos/cartas/g/en1.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_g06" aria-label="Examinar Tren de Guerra Modular"><img src="recursos/cartas/syn_g06.webp" srcset="recursos/cartas/syn_g06.webp 360w, recursos/cartas/g/syn_g06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=gear">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+<article class="faccion" role="tabpanel" id="panel-sky" aria-labelledby="tab-sky" data-faccion="sky" data-oculta>
+  <div class="faccion__fondo" aria-hidden="true"><img src="recursos/arenas/sky-640.webp" srcset="recursos/arenas/sky-640.webp 640w, recursos/arenas/sky.webp 1280w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="contenedor faccion__rejilla">
+    <div class="faccion__arte"><figure class="retrato">
+      <img class="retrato__orden" src="recursos/retratos/sky.webp" width="300" height="375" alt="Representante de Corsarios del Cielo junto a la hoguera" loading="lazy">
+      <img class="retrato__desorden" src="recursos/retratos/sky-d.webp" width="320" height="400" alt="" loading="lazy">
+    </figure></div>
+    <div class="faccion__info">
+      <p class="kicker">Estilo: Saqueo · Recurso: Botines</p>
+      <h3>Corsarios del Cielo</h3>
+      <p class="faccion__lema">«El viento sopla para quien se atreve.»</p>
+      <p>Barcos voladores, botines y cañonazos sobre toda la mesa enemiga. Saqueas primero y preguntas después.</p>
+      <p class="faccion__elige"><strong>Elígela si</strong> quieres recursos extra y golpes que lleguen a todas partes.</p>
+      <h4>Comandantes <small>(toca para ver su poder)</small></h4>
+      <ul class="comandantes"><li><button type="button" data-comandante="sky" aria-pressed="true"><img src="recursos/comandantes/sky.webp" alt="" width="84" height="84" loading="lazy"><span>Aeris Drake</span></button></li><li><button type="button" data-comandante="brisa" aria-pressed="false"><img src="recursos/comandantes/brisa.webp" alt="" width="84" height="84" loading="lazy"><span>Brisa Roja</span></button></li><li><button type="button" data-comandante="canonera" aria-pressed="false"><img src="recursos/comandantes/canonera.webp" alt="" width="84" height="84" loading="lazy"><span>Cañonera</span></button></li></ul>
+      <p class="poder" data-poder="sky"><strong>Aeris Drake · Andanada corsaria</strong><br>Obtén 3 botines e inflige 2 de daño a todas las criaturas enemigas.</p><p class="poder" data-poder="brisa" hidden><strong>Brisa Roja · Abordaje</strong><br>Escoge una de dos cartas no energía aleatorias de la mano rival. Devuelve la otra.</p><p class="poder" data-poder="canonera" hidden><strong>Cañonera · Fuego de artillería</strong><br>5 de daño a una criatura enemiga y 2 a las adyacentes.</p>
+      <ul class="faccion__cartas"><li><button type="button" class="mini" data-zoom="syn_v10" aria-label="Examinar Aerion, Azote de los Cielos"><img src="recursos/cartas/syn_v10.webp" srcset="recursos/cartas/syn_v10.webp 360w, recursos/cartas/g/syn_v10.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="co1" aria-label="Examinar Aeris Drake"><img src="recursos/cartas/co1.webp" srcset="recursos/cartas/co1.webp 360w, recursos/cartas/g/co1.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" class="mini" data-zoom="syn_v06" aria-label="Examinar Domador de Tormentas"><img src="recursos/cartas/syn_v06.webp" srcset="recursos/cartas/syn_v06.webp 360w, recursos/cartas/g/syn_v06.webp 720w" sizes="150px" width="360" height="495" alt="" loading="lazy" decoding="async"></button></li></ul>
+      <p><a class="enlace" href="cartas.html?faccion=sky">Ver sus cartas en la galería →</a></p>
+    </div>
+  </div>
+</article>
+  </div>
+  <div class="contenedor">
+    <h3 class="subtitulo aparece">Y dos amenazas en las aventuras</h3>
+    <div class="amenazas">
+      <article class="marco amenaza amenaza--cuac aparece">
+  <img src="recursos/enemigos/cuac.webp" alt="Caballero pato del Imperio Cuacnático montado en un sapo gigante" width="444" height="326" loading="lazy">
+  <div>
+    <h4>Imperio Cuacnático</h4>
+    <p>Un imperio de patos blindados que avanza por el fango. Sí, patos. Y van muy en serio.</p>
+    <p class="poder"><strong>Don Cuacberto · Llamada del estanque</strong><br>Invoca un zombi 1/1 si cabe. +1 ATQ a la formación este turno.</p>
+  </div>
+</article>
+<article class="marco amenaza amenaza--cataclismo aparece">
+  <img src="recursos/cartas/HC01.webp" alt="Carta Salamandra de las Cenizas de los Hijos del Cataclismo" width="360" height="495" loading="lazy">
+  <div>
+    <h4>Hijos del Cataclismo</h4>
+    <p>Criaturas nacidas de la grieta, la ceniza y la lava. Encantadoras hasta que te queman.</p>
+    <p class="poder"><strong>Vhalzareth · Despertar del Cataclismo</strong><br>Quemadura 1 a los enemigos. Recupera 1 de cada maná.</p>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--oscura" id="cartas" aria-labelledby="t-cartas">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">Cartas reales del juego</p>
+      <h2 id="t-cartas">Míralas de cerca</h2>
+      <p class="entradilla">Toca una carta para examinarla, darle la vuelta o abrir su forma divergente.</p>
+    </header>
+  </div>
+  <ul class="escaparate aparece" aria-label="Cartas destacadas">
+    <li><button type="button" class="carta-suelta" data-zoom="syn_t10" data-inclina aria-label="Examinar Aeternus, la Hora Viviente"><img src="recursos/cartas/syn_t10.webp" srcset="recursos/cartas/syn_t10.webp 360w, recursos/cartas/g/syn_t10.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Aeternus, la Hora Viviente: Criatura legendaria de Cronistas del Tiempo, coste 6, ataque 4, vida 6. Al entrar, si hay espacio en tu cronología, programa: dentro de 2 turnos propios, adelanta 1 turno a las dos cartas propias más antiguas del reciclaje con al menos 2 turnos pendientes (una si solo hay una). Con Anillo del Tiempo, la primera devolución de una o más cartas no energéticas a tu mazo en tu turno cura 2 PV al comandante." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="syn_g10" data-inclina aria-label="Examinar Titán de la Gran Forja"><img src="recursos/cartas/syn_g10.webp" srcset="recursos/cartas/syn_g10.webp 360w, recursos/cartas/g/syn_g10.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Titán de la Gran Forja: Criatura legendaria de Orden del Engranaje, coste 7, ataque 5, vida 7. Máquina. Al entrar, genera 2 piezas. Mientras tenga dos modificaciones y lleve Coraza Mecánica, obtiene Provocar." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="ga1" data-inclina aria-label="Examinar Dama Fortuna"><img src="recursos/cartas/ga1.webp" srcset="recursos/cartas/ga1.webp 360w, recursos/cartas/g/ga1.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Dama Fortuna: Criatura legendaria de Gremio del Azar, coste 6, ataque 4, vida 5. Segunda oportunidad: repite automáticamente tu primera tirada fallida a 4+ mientras esté en mesa. Una vez por despliegue." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="syn_o20" data-inclina aria-label="Examinar Corazón de Velaria"><img src="recursos/cartas/syn_o20.webp" srcset="recursos/cartas/syn_o20.webp 360w, recursos/cartas/g/syn_o20.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Corazón de Velaria: Objeto legendaria de Neutral, coste 5. +2 ATQ y +3 PV máximos. Al morir el portador original elegible, cura 4 PV a su comandante, una vez por combate por copia." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="co1" data-inclina aria-label="Examinar Aeris Drake"><img src="recursos/cartas/co1.webp" srcset="recursos/cartas/co1.webp 360w, recursos/cartas/g/co1.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Aeris Drake: Criatura legendaria de Corsarios del Cielo, coste 6, ataque 5, vida 5. Al entrar, genera 2 botines. Tus otros corsarios ganan +1 ATQ este turno." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="syn_n06" data-inclina aria-label="Examinar Ballena del Más Allá"><img src="recursos/cartas/syn_n06.webp" srcset="recursos/cartas/syn_n06.webp 360w, recursos/cartas/g/syn_n06.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Ballena del Más Allá: Criatura épica de Nigromantes, coste 6, ataque 4, vida 5. Al entrar, puedes gastar hasta 2 almas. Gana +1 ATQ por cada alma gastada." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="s5" data-inclina aria-label="Examinar Giovanni"><img src="recursos/cartas/s5.webp" srcset="recursos/cartas/s5.webp 360w, recursos/cartas/g/s5.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Giovanni: Criatura legendaria de Mando Sombra, coste 5, ataque 3, vida 5. Único. Al entrar, invoca una alimaña y da +1 ataque a las demás criaturas. Cada turno, si estás en inferioridad numérica, invoca una alimaña." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="syn_h10" data-inclina aria-label="Examinar Grom, Jabalí de la Montaña"><img src="recursos/cartas/syn_h10.webp" srcset="recursos/cartas/syn_h10.webp 360w, recursos/cartas/g/syn_h10.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Grom, Jabalí de la Montaña: Criatura legendaria de Guardia del Hambre, coste 6, ataque 5, vida 7. Bestia. Consume 2 alimentos; si come, cura 2 PV. Con Hacha del Verdugo, al eliminar una criatura atacando obtiene 1 alimento, una vez por turno." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="div_f01" data-inclina aria-label="Examinar Nexo de las Realidades"><img src="recursos/cartas/div_f01.webp" srcset="recursos/cartas/div_f01.webp 360w, recursos/cartas/g/div_f01.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Nexo de las Realidades: Hechizo épica de Campo, coste 4. Mantiene La Divergencia abierta mientras este campo esté activo." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="syn_v06" data-inclina aria-label="Examinar Domador de Tormentas"><img src="recursos/cartas/syn_v06.webp" srcset="recursos/cartas/syn_v06.webp 360w, recursos/cartas/g/syn_v06.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Domador de Tormentas: Criatura épica de Corsarios del Cielo, coste 5, ataque 4, vida 5. La primera criatura propia con Asalto que ataca a otra criatura en su turno de invocación gana +1 ATQ durante ese ataque. Una vez por jugador y turno." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="syn_a10" data-inclina aria-label="Examinar Coloso de la Mala Fortuna"><img src="recursos/cartas/syn_a10.webp" srcset="recursos/cartas/syn_a10.webp 360w, recursos/cartas/g/syn_a10.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Coloso de la Mala Fortuna: Criatura legendaria de Gremio del Azar, coste 6, ataque 4, vida 6. La primera tirada propia fallida a 4+ de cada turno inflige 1 daño a la criatura enemiga con menos PV; si no hay ninguna, cura 1 PV al comandante." loading="lazy" decoding="async"></button></li>
+<li><button type="button" class="carta-suelta" data-zoom="b6" data-inclina aria-label="Examinar Luis Aceituna"><img src="recursos/cartas/b6.webp" srcset="recursos/cartas/b6.webp 360w, recursos/cartas/g/b6.webp 720w" sizes="(max-width: 700px) 42vw, 220px" width="360" height="495" alt="Luis Aceituna: Criatura épica de Lago Azul, coste 5, ataque 4, vida 6. Defensor. Al entrar, cura 3 a tu comandante. Escudo: anula el primer daño recibido." loading="lazy" decoding="async"></button></li>
+  </ul>
+  <p class="centrado aparece"><a class="boton boton--cristal" href="cartas.html">Explorar la galería de cartas</a></p>
+
+  <div class="contenedor">
+    <h3 class="subtitulo aparece">Cada martes destapamos una carta</h3>
+    <p class="nota-centrada aparece">Ya están dentro de la beta; aquí las irás conociendo una a una.</p>
+    <ul class="revelaciones">
+      <li class="revelacion" data-revela="2026-12-29" data-carta="syn_b09" data-faccion="blue">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 29 de diciembre" disabled>
+    <img src="recursos/reversos/blue.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Lago Azul</p>
+  <p class="revelacion__fecha">Se revela el 29 de diciembre</p>
+</li>
+<li class="revelacion" data-revela="2027-01-05" data-carta="syn_s09" data-faccion="shadow">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 5 de enero" disabled>
+    <img src="recursos/reversos/shadow.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Mando Sombra</p>
+  <p class="revelacion__fecha">Se revela el 5 de enero</p>
+</li>
+<li class="revelacion" data-revela="2027-01-12" data-carta="syn_h09" data-faccion="hunger">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 12 de enero" disabled>
+    <img src="recursos/reversos/hunger.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Guardia del Hambre</p>
+  <p class="revelacion__fecha">Se revela el 12 de enero</p>
+</li>
+<li class="revelacion" data-revela="2027-01-19" data-carta="syn_n09" data-faccion="necro">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 19 de enero" disabled>
+    <img src="recursos/reversos/necro.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Nigromantes</p>
+  <p class="revelacion__fecha">Se revela el 19 de enero</p>
+</li>
+<li class="revelacion" data-revela="2027-01-26" data-carta="syn_t09" data-faccion="time">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 26 de enero" disabled>
+    <img src="recursos/reversos/time.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Cronistas del Tiempo</p>
+  <p class="revelacion__fecha">Se revela el 26 de enero</p>
+</li>
+<li class="revelacion" data-revela="2027-02-02" data-carta="syn_a09" data-faccion="chance">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 2 de febrero" disabled>
+    <img src="recursos/reversos/chance.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Gremio del Azar</p>
+  <p class="revelacion__fecha">Se revela el 2 de febrero</p>
+</li>
+<li class="revelacion" data-revela="2027-02-09" data-carta="syn_g09" data-faccion="gear">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 9 de febrero" disabled>
+    <img src="recursos/reversos/gear.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Orden del Engranaje</p>
+  <p class="revelacion__fecha">Se revela el 9 de febrero</p>
+</li>
+<li class="revelacion" data-revela="2027-02-16" data-carta="syn_v09" data-faccion="sky">
+  <button type="button" class="revelacion__carta" aria-label="Carta por revelar el 16 de febrero" disabled>
+    <img src="recursos/reversos/sky.webp" alt="" width="300" height="425" loading="lazy">
+  </button>
+  <p class="revelacion__nombre">Corsarios del Cielo</p>
+  <p class="revelacion__fecha">Se revela el 16 de febrero</p>
+</li>
+    </ul>
+  </div>
+</section>
+
+<section class="seccion" id="sobres" aria-labelledby="t-sobres">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">Demostración sin cuenta</p>
+      <h2 id="t-sobres">Abre un sobre</h2>
+      <p class="entradilla">Los sobres de la tienda, con las probabilidades de rareza reales del juego y una selección de sus cartas. Se compran con el oro que ganas jugando. Esta demostración no afecta a ninguna cuenta ni da recompensas.</p>
+    </header>
+    <div class="sobres aparece" data-sobres>
+      <div class="sobres__elegir" role="group" aria-label="Elige un sobre">
+        <button type="button" data-tipo-sobre="mixto" data-nombre="Mixto" aria-pressed="true"><img src="recursos/sobres/mixto.webp" alt="" width="68" height="119" loading="lazy"><span>Mixto<br>150 de oro</span></button>
+<button type="button" data-tipo-sobre="especial" data-nombre="Especial" aria-pressed="false"><img src="recursos/sobres/especial.webp" alt="" width="68" height="119" loading="lazy"><span>Especial<br>250 de oro</span></button>
+<button type="button" data-tipo-sobre="mejorado" data-nombre="Mejorado" aria-pressed="false"><img src="recursos/sobres/mejorado.webp" alt="" width="68" height="119" loading="lazy"><span>Mejorado<br>500 de oro</span></button>
+<button type="button" data-tipo-sobre="fantasia" data-nombre="Fantasía" aria-pressed="false"><img src="recursos/sobres/fantasia.webp" alt="" width="68" height="119" loading="lazy"><span>Fantasía<br>1000 de oro</span></button>
+      </div>
+      <div class="sobres__mesa" data-mesa>
+        <button type="button" class="sobre-cerrado" data-sobre-cerrado>
+          <img src="recursos/sobres/mixto.webp" alt="Sobre Mixto" width="367" height="640" loading="lazy">
+          <span>Toca para abrirlo</span>
+        </button>
+        <ol class="sobres__cartas" data-sobre-cartas aria-live="polite"></ol>
+        <div class="sobres__acciones" data-sobre-acciones hidden>
+          <button type="button" class="boton boton--cristal" data-revelar>Revelar todas</button>
+          <button type="button" class="boton boton--oro" data-otro>Abrir otro</button>
+        </div>
+        <p class="sobres__marcador" data-marcador hidden></p>
+      </div>
+      <details class="sobres__probabilidades">
+        <summary>Probabilidades</summary>
+        <table>
+          <caption class="solo-lector">Probabilidades de rareza por carta</caption>
+          <thead><tr><th scope="col">Carta del sobre</th><th scope="col">Común</th><th scope="col">Rara</th><th scope="col">Épica</th><th scope="col">Legendaria</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1.ª a 4.ª (todos)</th><td>70 %</td><td>23 %</td><td>6 %</td><td>1 %</td></tr>
+            <tr><th scope="row">5.ª del Mixto y el Especial</th><td>—</td><td>78 %</td><td>19 %</td><td>3 %</td></tr>
+            <tr><th scope="row">5.ª del Mejorado</th><td>—</td><td>—</td><td>88 %</td><td>12 %</td></tr>
+            <tr><th scope="row">5.ª del Fantasía</th><td>—</td><td>—</td><td>—</td><td>100 %</td></tr>
+          </tbody>
+        </table>
+        <p>El <strong>Especial</strong> no trae comunes neutrales de la colección normal, puede traer piezas de colección de Cuacnáticos y Cataclismo (no valen en barajas) y en 3 de cada 10 sobres cambia una común por una neutral de temporada. En el juego, además, hay una probabilidad de Full Art: 1 % en el Mixto y el Especial, 5 % en el Mejorado y 20 % en el Fantasía (no se simula aquí).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--oscura" id="modos" aria-labelledby="t-modos">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">En solitario, con amigos o compitiendo</p>
+      <h2 id="t-modos">Muchas formas de jugar</h2>
+    </header>
+    <ul class="modos">
+      <li class="modo modo--destacado aparece">
+  <img src="recursos/modos/campaign.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Historia</p>
+    <h3>Más allá de los estandartes</h3>
+    <p>Dos rutas, diez regiones y cuarenta batallas junto a Luis y Giovanni.</p>
+  </div>
+</li>
+<li class="modo modo--destacado aparece">
+  <img src="recursos/modos/event.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Expedición</p>
+    <h3>Senderos del Destino</h3>
+    <p>Elige facción, comandante y uno de cinco niveles. Rutas, reliquias, mercaderes, decisiones y un mazo que crece contigo.</p>
+  </div>
+</li>
+<li class="modo modo--destacado aparece">
+  <img src="recursos/modos/tournament.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Arena</p>
+    <h3>Duelo 1 contra 1</h3>
+    <p>Contra la IA en cuatro dificultades que no miran tus cartas, partidas clasificatorias y salas online con código para tus amigos.</p>
+  </div>
+</li>
+<li class="modo modo--destacado aparece">
+  <img src="recursos/modos/war.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Equipos</p>
+    <h3>2 contra 2</h3>
+    <p>Vida compartida y relevo por turnos: con un aliado IA, con un amigo en el mismo PC u online. Y el 2v2 Experimental, con maná universal.</p>
+  </div>
+</li>
+<li class="modo aparece">
+  <img src="recursos/modos/season.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Campañas</p>
+    <h3>Crónicas de Velaria</h3>
+    <p>Diez campañas y 50 capítulos con decisiones, contratos y deudas de honor.</p>
+  </div>
+</li>
+<li class="modo aparece">
+  <img src="recursos/modos/tower.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Desafío</p>
+    <h3>Torre y Torneo</h3>
+    <p>La Torre de los Ocho, ocho combates con mejoras entre victorias, y el Torneo de los Mercenarios, eliminatorias de ocho.</p>
+  </div>
+</li>
+<li class="modo aparece">
+  <img src="recursos/modos/draft.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Selección</p>
+    <h3>Taberna de Mr. Mugo</h3>
+    <p>Monta tu baraja carta a carta y supera cinco duelos.</p>
+  </div>
+</li>
+<li class="modo aparece">
+  <img src="recursos/modos/boss.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Semanal</p>
+    <h3>Caza de comandantes y Modo caos</h3>
+    <p>Jefes que rotan cada semana y acontecimientos que cambian las reglas cada dos turnos.</p>
+  </div>
+</li>
+<li class="modo aparece">
+  <img src="recursos/modos/chaos.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">PvE</p>
+    <h3>Incursiones</h3>
+    <p>Contra el Imperio Cuacnático o Vhalzareth, en solitario o en 2v2.</p>
+  </div>
+</li>
+<li class="modo aparece">
+  <img src="recursos/modos/market.webp" alt="" width="768" height="300" loading="lazy">
+  <div>
+    <p class="modo__grupo">Progresión</p>
+    <h3>Colección y mercado</h3>
+    <p>Sobre diario, pase hasta el nivel 31, mercado negro semanal y un mercado entre jugadores con oro del juego.</p>
+  </div>
+</li>
+    </ul>
+    <div class="galeria-capturas aparece">
+      <button type="button" class="captura" data-ampliar="recursos/capturas/mesa_time_semi.webp" data-alt="Tablero semi-3D de los Cronistas del Tiempo en mitad de una partida"><img src="recursos/capturas/mesa_time_semi-640.webp" alt="Tablero semi-3D de los Cronistas del Tiempo en mitad de una partida" width="640" height="360" loading="lazy"></button>
+<button type="button" class="captura" data-ampliar="recursos/capturas/editor_syn.webp" data-alt="Editor de barajas con filtros, curva de energía y lista de cartas"><img src="recursos/capturas/editor_syn-640.webp" alt="Editor de barajas con filtros, curva de energía y lista de cartas" width="640" height="360" loading="lazy"></button>
+<button type="button" class="captura" data-ampliar="recursos/capturas/col_azul.webp" data-alt="Colección de cartas del Lago Azul"><img src="recursos/capturas/col_azul-640.webp" alt="Colección de cartas del Lago Azul" width="640" height="360" loading="lazy"></button>
+<button type="button" class="captura" data-ampliar="recursos/capturas/mesa_blue_semi_div.webp" data-alt="Tablero del Lago Azul en semi-3D con La Divergencia abierta"><img src="recursos/capturas/mesa_blue_semi_div-640.webp" alt="Tablero del Lago Azul en semi-3D con La Divergencia abierta" width="640" height="360" loading="lazy"></button>
+<button type="button" class="captura" data-ampliar="recursos/capturas/sobre_1.webp" data-alt="La Cámara del Tesoro al abrir un sobre"><img src="recursos/capturas/sobre_1-640.webp" alt="La Cámara del Tesoro al abrir un sobre" width="640" height="360" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="noticias" aria-labelledby="t-noticias">
+  <div class="contenedor">
+    <header class="titulo aparece">
+      <p class="kicker">La beta se mueve</p>
+      <h2 id="t-noticias">Últimas novedades</h2>
+    </header>
+    <ul class="noticias">
+      <li class="marco noticia aparece">
+  <p class="noticia__meta"><span>Expansión</span> <time datetime="2026-12-28">28 de diciembre</time> · V0.66.0</p>
+  <h3>El Gran Salón de Velaria</h3>
+  <p>Menú principal en 3D, diez Crónicas, Senderos con niveles, mercado negro, pase hasta el nivel 31, sobres nuevos y 124 ajustes de equilibrio.</p>
+  <a class="enlace" href="noticias.html#v0-66-0">Leer el parche →</a>
+</li>
+<li class="marco noticia aparece">
+  <p class="noticia__meta"><span>Expansión</span> <time datetime="2026-12-26">26 de diciembre</time> · V0.65.0</p>
+  <h3>Sinergias: La Divergencia</h3>
+  <p>144 cartas nuevas, 110 formas divergentes, objetos que se equipan y tableros Full 3D para las ocho facciones.</p>
+  <a class="enlace" href="noticias.html#v0-65-0">Leer el parche →</a>
+</li>
+<li class="marco noticia aparece">
+  <p class="noticia__meta"><span>Actualización</span> <time datetime="2026-12-26">26 de diciembre</time> · V0.64.0</p>
+  <h3>Aperturas de sobres de cine</h3>
+  <p>Tres aperturas nuevas, recompensas Full Art en grande y un lobby con vida.</p>
+  <a class="enlace" href="noticias.html#v0-64-0">Leer el parche →</a>
+</li>
+    </ul>
+    <p class="centrado aparece"><a class="enlace" href="noticias.html">Todas las noticias y parches →</a></p>
+  </div>
+</section>
+
+<section class="seccion seccion--hoguera" id="comunidad" aria-labelledby="t-comunidad">
+  <div class="hoguera aparece">
+    <img src="recursos/escenas/hoguera.webp" srcset="recursos/escenas/hoguera-800.webp 800w, recursos/escenas/hoguera.webp 1600w" sizes="100vw" width="1600" height="900" alt="Los personajes del juego descansando alrededor de una hoguera" loading="lazy">
+  </div>
+  <div class="contenedor">
+    <header class="titulo titulo--hoguera aparece">
+      <p class="kicker">Siéntate junto al fuego</p>
+      <h2 id="t-comunidad">Juega con nosotros</h2>
+      <p class="entradilla">La beta se hace con quien la juega. Cuéntanos en el directo qué carta te ha roto la partida y qué te gustaría ver.</p>
+    </header>
+    <div class="comunidad">
+      <article class="marco canal canal--twitch aparece">
+        <h3>Planeta Aceituna en Twitch</h3>
+        <p>El canal oficial del juego. Ven a mirar, preguntar y proponer en directo.</p>
+        <div class="canal__reproductor" data-twitch="planeta_aceituna">
+          <button type="button" class="boton boton--cristal" data-cargar-twitch>Ver el canal aquí</button>
+          <small>Al cargarlo, Twitch puede usar sus propias cookies.</small>
+        </div>
+        <a class="enlace" href="https://www.twitch.tv/planeta_aceituna" target="_blank" rel="noopener">Seguir en Twitch ↗</a>
+      </article>
+      <article class="marco canal canal--instagram aparece">
+        <h3>Instagram</h3>
+        <p>Cartas, arte y avances: <strong>@ordenydesordentcg</strong>.</p>
+        <a class="boton boton--oro" href="https://www.instagram.com/ordenydesordentcg/" target="_blank" rel="noopener">Ver el perfil ↗</a>
+      </article>
+      <article class="marco canal aparece">
+        <h3>Discord</h3><p>Todavía no hay servidor oficial. Cuando exista, su enlace aparecerá aquí.</p><span class="boton boton--apagado">Próximamente</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--final" id="descargar" aria-labelledby="t-final">
+  <div class="contenedor centrado">
+    <img class="final__logo aparece" src="recursos/marca/logo-560.webp" alt="" width="560" height="205" loading="lazy">
+    <h2 id="t-final" class="aparece">La grieta está abierta. ¿Entras?</h2>
+    <p class="entradilla aparece">Es una beta abierta: puede tener fallos y cambiar (también el equilibrio de las cartas).</p>
+    <div class="portada__botones aparece">
+      <a class="boton boton--oro boton--grande" href="https://github.com/Hideroyale/Orden-y-Desorden/releases/download/v0.66.0/OYD_Launcher_R6_V066.zip" data-descarga><span class="boton__icono" aria-hidden="true"></span><span class="boton__texto">Descargar la beta<small>para Windows 10 y 11</small></span></a>
+      <a class="boton boton--cristal" href="descargar.html">Requisitos e instalación</a>
+    </div>
+    <p class="portada__nota aparece">Instalador de <span data-peso>21,7 MB</span> · descarga el juego completo (≈ 1,7 GB) · se actualiza solo</p>
+    <div class="objetivo" data-objetivo hidden>
+      <p><span data-objetivo-texto></span>: <strong data-objetivo-cuenta></strong> de <strong data-objetivo-meta></strong></p>
+      <progress class="objetivo__barra" data-objetivo-barra max="100" value="0"></progress>
+      <p class="objetivo__premio" data-objetivo-premio></p>
+    </div>
+    <p class="steam aparece">Steam: publicación futura, pendiente de aprobación.</p>
+  </div>
+</section>
+
+<dialog class="dialogo dialogo--video" id="dlg-trailer" aria-labelledby="t-trailer">
+  <div class="dialogo__caja">
+    <h2 id="t-trailer" class="solo-lector">Tráiler de Orden y Desorden</h2>
+    <button type="button" class="dialogo__cerrar" data-cerrar aria-label="Cerrar el tráiler">×</button>
+    <video controls playsinline preload="none" data-poster="recursos/video/trailer-portada.jpg" data-src="recursos/video/trailer.mp4"></video>
+    <p class="dialogo__pie">Introducción animada del juego, la misma que acompaña al launcher.</p>
+  </div>
+</dialog>
+
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <img src="recursos/marca/logo-280.webp" alt="" width="280" height="103" loading="lazy">
+    <p class="pie__beta">Beta abierta · V<span data-version>0.66.0</span> · puede tener fallos y recibir cambios. Steam: publicación futura, pendiente de aprobación.</p>
+    <nav class="pie__nav" aria-label="Secundaria">
+      <a href="descargar.html">Descarga y soporte</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="parche.html">Parche 0.66</a>
+      <a href="test.html">Test de facción</a>
+      <a href="cartas.html">Galería</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="https://www.twitch.tv/planeta_aceituna" target="_blank" rel="noopener">Twitch ↗</a>
+      <a href="https://www.instagram.com/ordenydesordentcg/" target="_blank" rel="noopener">Instagram ↗</a>
+    </nav>
+    <p class="pie__legal">© 2026 Orden y Desorden. Sin cookies propias ni rastreadores.
+      <button type="button" class="aceituna aceituna--pie" data-aceituna="pie" aria-label="Una aceituna perdida al pie de la página"></button></p>
+  </div>
+</footer>
+<div class="grieta-transicion" data-transicion aria-hidden="true"></div>
+<script src="js/datos.js"></script>
+<script src="js/comun.js" defer></script>
+<script src="js/descarga.js" defer></script>
+<script src="js/galeria.js" defer></script>
+<script src="js/portada.js" defer></script>
+<script src="js/sobres.js" defer></script>
+</body>
+</html>
