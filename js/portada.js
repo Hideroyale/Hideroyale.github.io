@@ -165,9 +165,8 @@
   }
   document.addEventListener('oyd:mundo', pintarSellos);
 
-  // ------------------------------------------------------------ comparador de la mesa
-  const comparador = $('[data-comparador]');
-  if (comparador) {
+  // ------------------------------------------------------------ comparadores (día/noche y la mesa)
+  for (const comparador of document.querySelectorAll('[data-comparador]')) {
     const marco = $('.comparador__marco', comparador);
     const control = $('.comparador__control', comparador);
     const poner = (v) => marco.style.setProperty('--corte', `${v}%`);
