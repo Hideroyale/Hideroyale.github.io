@@ -64,7 +64,7 @@
     }
     for (const b of $$('[data-solo-pc]')) b.remove();
     for (const p of $$('.portada__nota')) {
-      p.innerHTML = `Todavía sin probar en un teléfono real · <a href="${raiz}descargar.html#android">cómo instalarla y requisitos</a> · en un ordenador, baja la versión para Windows`;
+      p.innerHTML = `<a href="${raiz}descargar.html#android">Cómo instalarla y requisitos</a> · en un ordenador, baja la versión para Windows`;
     }
   }
 
