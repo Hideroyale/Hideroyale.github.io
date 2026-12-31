@@ -48,6 +48,26 @@
     return v;
   }
 
+  // En un teléfono o tableta Android los botones ofrecen la APK (menos el del panel del instalador de Windows).
+  const apk = datos.android;
+  if (apk && /Android/i.test(navigator.userAgent)) {
+    for (const a of $$('[data-descarga]')) {
+      if (a.closest('.panel-descarga')) {
+        a.closest('p').insertAdjacentHTML('beforebegin', '<p class="centrado"><a class="enlace" href="#android">¿Estás en el móvil? Baja aquí la versión para Android</a></p>');
+        continue;
+      }
+      a.removeAttribute('data-descarga');
+      a.setAttribute('data-descarga-android', '');
+      a.href = apk.url;
+      const nota = a.querySelector('small');
+      if (nota) nota.textContent = `para Android · APK de ${megas(apk.bytes)}`;
+    }
+    for (const b of $$('[data-solo-pc]')) b.remove();
+    for (const p of $$('.portada__nota')) {
+      p.innerHTML = `Todavía sin probar en un teléfono real · <a href="${raiz}descargar.html#android">cómo instalarla y requisitos</a> · en un ordenador, baja la versión para Windows`;
+    }
+  }
+
   let enlace = cfg.fijo.url;
   function aplicar(v) {
     if (!v || comparar(v.version, datos.version) < 0) return;
@@ -88,6 +108,7 @@
     const d = dialogo(`
       <h2>Este juego es para Windows</h2>
       <p>Parece que estás en otro dispositivo. Guarda el enlace y descárgalo desde tu ordenador con Windows 10 u 11.</p>
+      ${/iPhone|iPad|iPod/.test(navigator.userAgent) ? `<p class="centrado"><a class="enlace" href="${raiz}descargar.html#iphone">En tu iPhone puedes usar OYD Companion: cómo instalarla</a></p>` : ''}
       <p class="portada__botones">
         <button type="button" class="boton boton--oro" data-guardar-enlace>${navigator.share ? 'Enviarme el enlace' : 'Copiar el enlace'}</button>
       </p>
@@ -114,6 +135,7 @@
   }
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-descarga-android]')) { medir('descarga-android'); return; }
     const a = e.target.closest('[data-descarga]');
     if (!a) return;
     if (!esWindows) {
