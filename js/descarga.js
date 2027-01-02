@@ -127,9 +127,9 @@
     dialogo(`
       <h2>¡Descarga en marcha!</h2>
       <ol>
-        <li>Extrae el ZIP («Extraer todo»).</li>
-        <li>Abre <strong>ABRIR_LAUNCHER.exe</strong>.</li>
-        <li>Pulsa <strong>INSTALAR ONLINE</strong> y luego <strong>JUGAR</strong>.</li>
+        <li>Abre el fichero descargado.</li>
+        <li>Acepta instalar el launcher.</li>
+        <li>Pulsa <strong>INSTALAR</strong> y luego <strong>JUGAR</strong>.</li>
       </ol>
       <p><a href="${raiz}descargar.html#instalar">Guía completa y ayuda</a></p>`, { clase: 'dialogo--aviso aviso-flotante', etiqueta: 'Siguientes pasos', modal: false });
   }

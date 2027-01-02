@@ -1,0 +1,53 @@
+{
+  "noticias": [
+    {
+      "version": "0.71.0",
+      "fecha": "2027-01-02",
+      "titulo": "Orden en la plaza",
+      "resumen": "Equilibrio nuevo, la Divergencia recupera sus duraciones, sala online rehecha y un launcher de verdad.",
+      "puntos": [
+        "Nuevo launcher: un programa de Windows con instalación, actualización y reparación, sin archivos BAT.",
+        "Equilibrio: Corsarios del Cielo, Guardia del Hambre, Alimañas 1/2, barajas Equilibradas y cuentas atrás de los Cronistas.",
+        "La Divergencia vuelve a durar lo que marca cada carta.",
+        "Combate y colección: vida actual y máxima visible, ficha de carta mejorada, filtros nuevos y mazo aleatorio contra la IA.",
+        "La plaza: sin muros invisibles, palomas, cielo nítido y un pato más rápido (Shift para correr) que ahora es opcional.",
+        "En línea: sala de preparación nueva para 1 contra 1 y equipos.",
+        "Menús con el mismo estilo ilustrado y texto «Muy grande» que llega también a los botones."
+      ]
+    },
+    {
+      "version": "0.70.0",
+      "fecha": "2027-01-02",
+      "titulo": "El castillo abierto",
+      "resumen": "El castillo y la plaza son un solo mundo que recorres con tu pato; llegan dos mercenarios y los Cuacnáticos y el Cataclismo se juegan contra la IA.",
+      "puntos": []
+    }
+  ],
+  "eventos": [
+    {
+      "titulo": "Directo en Planeta Aceituna",
+      "cuando": "5 de enero · 22:00",
+      "hasta": "2027-01-06",
+      "texto": "Se presentan 4 cartas exclusivas en el canal de Twitch.",
+      "url": "https://www.twitch.tv/planeta_aceituna"
+    },
+    {
+      "titulo": "Una carta nueva cada martes",
+      "cuando": "Todos los martes",
+      "texto": "La web oficial descubre una carta cada semana.",
+      "url": "https://hideroyale.github.io/"
+    }
+  ],
+  "curiosidades": [
+    "El Imperio Cuacnático es un ejército de patos blindados que avanza por el fango. Sí, patos. Y van muy en serio.",
+    "El lema del Lago Azul: «Aguantar también es ganar».",
+    "En el Gremio del Azar sostienen que la suerte se entrena.",
+    "Los Corsarios del Cielo saquean primero y preguntan después.",
+    "Para los Cronistas del Tiempo, todo «ya estaba escrito».",
+    "Los Nigromantes aseguran que nadie se ha ido del todo.",
+    "Mientras La Divergencia está abierta, las cartas con segunda forma cambian de arte, marco y habilidad.",
+    "La Orden del Engranaje empieza despacio y termina con un tren de guerra en la mesa.",
+    "Los Hijos del Cataclismo son encantadores… hasta que te queman.",
+    "En la plaza hay palomas. Acércate con tu pato y verás lo que hacen."
+  ]
+}
