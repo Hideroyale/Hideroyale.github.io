@@ -17,23 +17,17 @@
   "url": "https://hideroyale.github.io/descargar.html"
  },
  "android": {
-  "version": "0.71.0",
-  "codigo": 75,
+  "version": "0.71.1",
+  "codigo": 76,
   "fecha": "2027-01-02",
   "notas": [
-   "Nuevo launcher: un programa de Windows con instalación, actualización y reparación, sin archivos BAT.",
-   "Equilibrio: Corsarios del Cielo, Guardia del Hambre, Alimañas 1/2, barajas Equilibradas y cuentas atrás de los Cronistas.",
-   "La Divergencia vuelve a durar lo que marca cada carta.",
-   "Combate y colección: vida actual y máxima visible, ficha de carta mejorada, filtros nuevos y mazo aleatorio contra la IA.",
-   "La plaza: sin muros invisibles, palomas, cielo nítido y un pato más rápido (Shift para correr) que ahora es opcional.",
-   "En línea: sala de preparación nueva para 1 contra 1 y equipos.",
-   "Menús con el mismo estilo ilustrado y texto «Muy grande» que llega también a los botones.",
-   "Aviso dentro del juego cuando hay una versión nueva, en PC y en Android.",
-   "Android: la APK se puede actualizar desde Ajustes → Actualizaciones.",
-   "Tu progreso se conserva."
+   "Campo de batalla más grande en el móvil; el tamaño se elige en Ajustes → Imagen.",
+   "Combate con tablero 3D más cercano, con mano y botones mayores.",
+   "Las listas se arrastran con el dedo y las barras laterales son más anchas.",
+   "Botones de cerrar y volver más grandes, y letra más grande (botón Aa)."
   ],
-  "url": "https://github.com/Hideroyale/Orden-y-Desorden/releases/download/v0.71.0/OrdenYDesorden-0.71.0-75.apk",
-  "bytes": 1073412176,
-  "sha256": "0d50cd84db80aa438f1169aac71116ac5254c16016fdffff635fab2d1ef796f7"
+  "url": "https://github.com/Hideroyale/Orden-y-Desorden/releases/download/v0.71.1-apk76/OrdenYDesorden-0.71.1-76.apk",
+  "bytes": 1073416340,
+  "sha256": "1c8123c15e7c1e62d5a9d1d153622130529ded15ba91bb74e461b32e9f8bb6a3"
  }
 }
