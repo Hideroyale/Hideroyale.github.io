@@ -29,5 +29,15 @@
   "url": "https://github.com/Hideroyale/Orden-y-Desorden/releases/download/v0.71.1-apk76/OrdenYDesorden-0.71.1-76.apk",
   "bytes": 1073416340,
   "sha256": "1c8123c15e7c1e62d5a9d1d153622130529ded15ba91bb74e461b32e9f8bb6a3"
+ },
+ "ios": {
+  "version": "0.71.1",
+  "notas": [
+   "Campo de batalla más grande en el móvil; el tamaño se elige en Ajustes → Imagen.",
+   "Combate con tablero 3D más cercano, con mano y botones mayores.",
+   "Las listas se arrastran con el dedo y las barras laterales son más anchas.",
+   "Botones de cerrar y volver más grandes, y letra más grande (botón Aa)."
+  ],
+  "url": "https://hideroyale.github.io/descargar.html#iphone"
  }
 }
